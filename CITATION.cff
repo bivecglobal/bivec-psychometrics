@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server (BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS)"
+message: "Si utiliza este paquete Python o su servidor MCP en investigación, tesis o software, cite esta herramienta junto con los autores originales de cada escala (Johnson 2014 / Goldberg IPIP; Kroenke et al. 2001, 2016; Spitzer et al. 2006)."
+type: software
+version: "0.1.0"
+date-released: "2026-12-16"
+license: MIT
+repository-code: "https://github.com/bivecglobal/bivec-psychometrics"
+url: "https://somosbivec.com/"
+authors:
+  - family-names: "Imbaquingo Castro"
+    given-names: "Jaime Alexander"
+    orcid: "https://orcid.org/0009-0001-3526-946X"
+    affiliation: "BIVEC Open Lab"
+keywords:
+  - psychometrics
+  - psicometria
+  - PHQ-9
+  - GAD-7
+  - PHQ-ADS
+  - Big Five
+  - IPIP-NEO-120
+  - MCP
+  - Model Context Protocol
+  - LOINC
+  - FHIR

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bivecglobal/bivec-psychometrics",
+  "description": "Zero-PII deterministic Spanish psychometric scoring, Hispanic empirical norms, PROMIS T, RCI/MCID, and HL7 FHIR/LOINC tools for Big Five (BF-ES), PHQ-9, PHQ-8, GAD-7, and PHQ-ADS.",
+  "repository": {
+    "url": "https://github.com/bivecglobal/bivec-psychometrics",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "bivec-psychometrics",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+"""
+bivec_psychometrics.mcp_server — Open Model Context Protocol (MCP) JSON-RPC 2.0 Stdio Server (`bivec-mcp`).
+
+Zero third-party runtime dependencies (pure Python 3.9+ stdlib).
+Compatible with Claude Desktop, Cursor, Antigravity, VS Code Copilot MCP, Windsurf, and custom MCP hosts.
+Supports MCP protocol versions 2024-11-05 and 2025-03-26 over newline-delimited JSON-RPC 2.0 stdio.
+Zero PII: purely deterministic local scoring, empirical Spanish norm lookup, RCI/PROMIS T, and FHIR/LOINC.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from typing import Any, Dict, List, Optional
+
+from . import __version__
+from .bf_es import score_bf_es
+from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
+from .norms import get_loinc_mapping, list_strata, lookup_norm
+from .phq_gad import build_fhir_observation_bundle, calc_longitudinal_change, score_phq_gad
+
+SERVER_INFO = {
+    "name": "bivec-psychometrics",
+    "version": __version__,
+}
+
+SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26"}
+
+TOOLS: List[Dict[str, Any]] = [
+    {
+        "name": "list_bivec_instruments",
+        "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS) with licenses, normative sample sizes, and documentation URLs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "include_planned": {
+                    "type": "boolean",
+                    "description": "Include upcoming roadmap instruments (default false).",
+                    "default": False,
+                }
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "score_phq_gad",
+        "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 10-country crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "phq": {
+                    "type": ["array", "null"],
+                    "description": "List of 9 integers (PHQ-9) or 8 integers (PHQ-8) in 0..3 (or null for missing).",
+                    "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+                },
+                "gad": {
+                    "type": ["array", "null"],
+                    "description": "List of 7 integers (GAD-7) in 0..3 (or null for missing).",
+                    "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+                },
+                "stratum_phq": {
+                    "type": ["string", "null"],
+                    "description": "Optional Spanish norm stratum for PHQ-9 (e.g. 'ENDES_PE_2025_general', 'CALI_ADULT_selfreport', 'CALI_UNIV_selfreport', 'MX_MED_selfreport', 'NHANES_US_ES_weighted').",
+                },
+                "stratum_gad": {
+                    "type": ["string", "null"],
+                    "description": "Optional Spanish norm stratum for GAD-7 (e.g. 'NHIS_US_ES_weighted', 'CALI_ADULT_selfreport', 'CALI_UNIV_selfreport', 'MX_MED_selfreport').",
+                },
+                "phq_t1": {
+                    "type": ["integer", "null"],
+                    "description": "Optional baseline PHQ-9 total (0..27) to compute longitudinal IRT-EAP Z_RCI and MCID >= 20%.",
+                    "minimum": 0,
+                    "maximum": 27,
+                },
+                "days_between": {
+                    "type": "integer",
+                    "description": "Days elapsed between T1 and T2 (triggers Shrout warning if <= 7).",
+                    "default": 28,
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "calculate_phq_gad_rci",
+        "description": "Calculate longitudinal clinical change (individualized Hispanic IRT-EAP Z_RCI 95%, MCID >= 20%, 50% clinical response, remission <10, and Shrout <=7d warning) for PHQ-9 or GAD-7.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "scale": {"type": "string", "enum": ["phq9", "gad7"]},
+                "t1": {"type": "integer", "minimum": 0, "maximum": 27},
+                "t2": {"type": "integer", "minimum": 0, "maximum": 27},
+                "days_between": {"type": "integer", "default": 28, "minimum": 0},
+            },
+            "required": ["scale", "t1", "t2"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "lookup_spanish_norms",
+        "description": "Look up exact locked Spanish empirical percentile, PROsetta Stone PROMIS T, and Hispanic IRT-EAP theta/SE from open_norms_es.csv (N = 275,908) without approximation.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "scale": {"type": "string", "enum": ["phq9", "phq8", "gad7", "phq_ads16", "phq_ads15"]},
+                "raw_score": {"type": "integer", "minimum": 0, "maximum": 48},
+                "stratum_id": {
+                    "type": ["string", "null"],
+                    "description": "Norm stratum ID (leave empty for scale default; read resource bivec://norms/phq-gad-strata for full list).",
+                },
+            },
+            "required": ["scale", "raw_score"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "score_big_five_bf_es",
+        "description": "Deterministically score a 120-item Spanish Big Five BF-ES (IPIP-NEO-120) protocol (55 inverted items, 30 facets, 5 OCEAN macrodomains, POMP, T-scores against N=2,518 operational reference norms, and automatic LongString/IRV/omissions validity checks).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "responses": {
+                    "type": "array",
+                    "description": "120 responses in 1..5 scale (null for omitted items).",
+                    "minItems": 120,
+                    "maxItems": 120,
+                    "items": {"type": ["integer", "number", "null"]},
+                },
+                "baremo": {
+                    "type": "string",
+                    "enum": ["general", "varones", "mujeres"],
+                    "default": "general",
+                },
+            },
+            "required": ["responses"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_apa7_and_ethics",
+        "description": "Return verified APA 7 citation, primary scale references with DOIs, ready-to-paste CEISH/IRB ethics & privacy paragraph, and COPE/ICMJE transparency notice.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "instrument_id": {
+                    "type": "string",
+                    "description": "'bf-es-1.3' (Big Five) or 'phq-gad-es-1.0' (PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS).",
+                }
+            },
+            "required": ["instrument_id"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "build_fhir_observation_bundle",
+        "description": "Score a PHQ-9/PHQ-8/GAD-7 protocol and return a zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (44261-6, 70274-6, and DetectedIssue 44260-8 if Item 9 >= 1).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "phq": {
+                    "type": ["array", "null"],
+                    "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+                },
+                "gad": {
+                    "type": ["array", "null"],
+                    "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
+                },
+            },
+            "additionalProperties": False,
+        },
+    },
+]
+
+RESOURCES: List[Dict[str, Any]] = [
+    {
+        "uri": "bivec://catalog/instruments",
+        "name": "BIVEC Open Lab Instrument Catalog",
+        "description": "Canonical JSON catalog of active and planned open-access Spanish psychometric instruments.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "bivec://norms/phq-gad-strata",
+        "name": "PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS Hispanic Norm Strata",
+        "description": "All 27 verified empirical Spanish norm strata (n, mean, SD, weighted flag) from open_norms_es.csv.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "bivec://safety/crisis-lines-es",
+        "name": "Verified 10-Country Spanish Crisis Lines (PHQ-9 Item 9 Protocol)",
+        "description": "Free 24/7 crisis helplines across Ecuador, Peru, Colombia, Mexico, Spain, Argentina, Chile, Uruguay, Costa Rica, and US Spanish.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "bivec://standards/loinc-fhir",
+        "name": "PHQ-9 / GAD-7 LOINC & HL7 FHIR R4 Code Mapping",
+        "description": "30 verified LOINC codes and FHIR R4 answer codes for Spanish EHR interoperability.",
+        "mimeType": "application/json",
+    },
+]
+
+
+def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    if name == "list_bivec_instruments":
+        return {"instruments": list_instruments(include_planned=bool(args.get("include_planned", False)))}
+    if name == "score_phq_gad":
+        return score_phq_gad(
+            phq=args.get("phq"),
+            gad=args.get("gad"),
+            stratum_phq=args.get("stratum_phq"),
+            stratum_gad=args.get("stratum_gad"),
+            phq_t1=args.get("phq_t1"),
+            days_between=int(args.get("days_between", 28)),
+            include_crisis_lines=True,
+        )
+    if name == "calculate_phq_gad_rci":
+        return calc_longitudinal_change(
+            t1=int(args["t1"]),
+            t2=int(args["t2"]),
+            scale=str(args["scale"]),
+            days_between=int(args.get("days_between", 28)),
+        )
+    if name == "lookup_spanish_norms":
+        return lookup_norm(
+            scale=str(args["scale"]),
+            raw_score=int(args["raw_score"]),
+            stratum_id=args.get("stratum_id"),
+        )
+    if name == "score_big_five_bf_es":
+        return score_bf_es(
+            responses=args["responses"],
+            baremo=str(args.get("baremo", "general")),
+        )
+    if name == "get_apa7_and_ethics":
+        return get_apa7_and_ethics(str(args["instrument_id"]))
+    if name == "build_fhir_observation_bundle":
+        scored = score_phq_gad(phq=args.get("phq"), gad=args.get("gad"))
+        return build_fhir_observation_bundle(scored)
+    raise ValueError(f"Unknown tool: {name}")
+
+
+def _read_resource(uri: str) -> Dict[str, Any]:
+    if uri == "bivec://catalog/instruments":
+        data = list_instruments(include_planned=True)
+    elif uri == "bivec://norms/phq-gad-strata":
+        data = list_strata()
+    elif uri == "bivec://safety/crisis-lines-es":
+        data = get_crisis_lines()
+    elif uri == "bivec://standards/loinc-fhir":
+        data = get_loinc_mapping()
+    else:
+        raise ValueError(f"Unknown resource URI: {uri}")
+    return {
+        "contents": [{
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(data, ensure_ascii=False, indent=2),
+        }]
+    }
+
+
+def handle_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    method = msg.get("method")
+    req_id = msg.get("id")
+    params = msg.get("params") or {}
+
+    # JSON-RPC notifications have no id and expect no response
+    if req_id is None:
+        return None
+
+    try:
+        if method == "initialize":
+            client_proto = params.get("protocolVersion", "2024-11-05")
+            proto = client_proto if client_proto in SUPPORTED_PROTOCOLS else "2024-11-05"
+            result = {
+                "protocolVersion": proto,
+                "capabilities": {
+                    "tools": {"listChanged": False},
+                    "resources": {"subscribe": False, "listChanged": False},
+                },
+                "serverInfo": SERVER_INFO,
+                "instructions": (
+                    "BIVEC Open Lab deterministic Spanish psychometric MCP server (0 PII). "
+                    "Use these tools instead of estimating scores or norms by hand. "
+                    "Always display the Item 9 crisis protocol if item9_alert is true, "
+                    "and never claim clinical diagnosis from screening scores."
+                ),
+            }
+            return {"jsonrpc": "2.0", "id": req_id, "result": result}
+
+        if method == "ping":
+            return {"jsonrpc": "2.0", "id": req_id, "result": {}}
+
+        if method == "tools/list":
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"tools": TOOLS}}
+
+        if method == "tools/call":
+            tname = params.get("name", "")
+            targs = params.get("arguments") or {}
+            try:
+                payload = _call_tool(tname, targs)
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{
+                            "type": "text",
+                            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+                        }],
+                        "isError": False,
+                    },
+                }
+            except Exception as tool_err:
+                return {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "result": {
+                        "content": [{"type": "text", "text": f"Error in {tname}: {tool_err}"}],
+                        "isError": True,
+                    },
+                }
+
+        if method == "resources/list":
+            return {"jsonrpc": "2.0", "id": req_id, "result": {"resources": RESOURCES}}
+
+        if method == "resources/read":
+            uri = params.get("uri", "")
+            return {"jsonrpc": "2.0", "id": req_id, "result": _read_resource(uri)}
+
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "error": {"code": -32601, "message": f"Method not found: {method}"},
+        }
+    except Exception as exc:
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "error": {"code": -32603, "message": str(exc)},
+        }
+
+
+def main() -> int:
+    for raw_line in sys.stdin:
+        line = raw_line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError as exc:
+            err = {
+                "jsonrpc": "2.0",
+                "id": None,
+                "error": {"code": -32700, "message": f"Parse error: {exc}"},
+            }
+            sys.stdout.write(json.dumps(err, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
+            continue
+
+        resp = handle_message(msg)
+        if resp is not None:
+            sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date_utc": "2026-12-15",
+  "source_standard": "LOINC (Regenstrief Institute) & HL7 FHIR R4",
+  "license": "MIT (JSON mapping); Pfizer Inc. (2010) public domain notice for PHQ/GAD items",
+  "panels": {
+    "phq9_panel": {
+      "loinc": "44249-1",
+      "display_en": "PHQ-9 quick depression assessment panel [Reported.PHQ]",
+      "display_es": "Panel de evaluación rápida de depresión PHQ-9",
+      "total_score_loinc": "44261-6",
+      "total_score_display_en": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
+      "functional_difficulty_loinc": "69722-7",
+      "functional_difficulty_display_en": "How difficult have these made it for you to do your work, take care of things at home, or get along with other people",
+      "items": [
+        {"num": 1, "code": "PHQ1", "loinc": "44250-9", "text_es": "Poco interés o placer en hacer cosas"},
+        {"num": 2, "code": "PHQ2", "loinc": "44255-8", "text_es": "Se ha sentido decaído(a), deprimido(a) o sin esperanzas"},
+        {"num": 3, "code": "PHQ3", "loinc": "44259-0", "text_es": "Dificultad para quedarse o permanecer dormido(a), o ha dormido demasiado"},
+        {"num": 4, "code": "PHQ4", "loinc": "44254-1", "text_es": "Se ha sentido cansado(a) o con poca energía"},
+        {"num": 5, "code": "PHQ5", "loinc": "44251-7", "text_es": "Poco apetito o comer en exceso"},
+        {"num": 6, "code": "PHQ6", "loinc": "44258-2", "text_es": "Se ha sentido mal con usted mismo(a), o que es un fracaso o que ha quedado mal con usted mismo(a) o con su familia"},
+        {"num": 7, "code": "PHQ7", "loinc": "44252-5", "text_es": "Ha tenido dificultad para concentrarse en cosas tales como leer el periódico o ver televisión"},
+        {"num": 8, "code": "PHQ8", "loinc": "44253-3", "text_es": "¿Se ha estado moviendo o hablando tan lento que otras personas podrían notarlo?, o por el contrario, ha estado tan inquieto(a) o agitado(a) que se ha estado moviendo mucho más de lo normal"},
+        {"num": 9, "code": "PHQ9", "loinc": "44260-8", "text_es": "Ha pensado que estaría mejor muerto(a) o se le ha ocurrido lastimarse de alguna manera"}
+      ]
+    },
+    "gad7_panel": {
+      "loinc": "69737-5",
+      "display_en": "Generalized anxiety disorder 7 item (GAD-7) panel [Reported.PHQ]",
+      "display_es": "Panel de Escala del Trastorno de Ansiedad Generalizada GAD-7",
+      "total_score_loinc": "70274-6",
+      "total_score_display_en": "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
+      "items": [
+        {"num": 1, "code": "GAD1", "loinc": "69725-0", "text_es": "Se ha sentido nervioso(a), ansioso(a) o con los nervios de punta"},
+        {"num": 2, "code": "GAD2", "loinc": "68509-9", "text_es": "No ha sido capaz de parar o controlar su preocupación"},
+        {"num": 3, "code": "GAD3", "loinc": "69733-4", "text_es": "Se ha preocupado demasiado por motivos diferentes"},
+        {"num": 4, "code": "GAD4", "loinc": "69734-2", "text_es": "Ha tenido dificultad para relajarse"},
+        {"num": 5, "code": "GAD5", "loinc": "69735-9", "text_es": "Se ha sentido tan inquieto(a) que no ha podido quedarse quieto(a)"},
+        {"num": 6, "code": "GAD6", "loinc": "69689-8", "text_es": "Se ha molestado o irritado fácilmente"},
+        {"num": 7, "code": "GAD7", "loinc": "69736-7", "text_es": "Ha tenido miedo de que algo terrible fuera a pasar"}
+      ]
+    },
+    "phq4_reference_panel": {
+      "loinc": "69724-3",
+      "display_en": "Patient Health Questionnaire 4 item (PHQ-4) [Reported]",
+      "note": "Panel ultra-breve de cribado de 4 ítems (PHQ-2 + GAD-2) derivado directamente de PHQ1, PHQ2, GAD1 y GAD2."
+    }
+  },
+  "response_options_ordinal": [
+    {"value": 0, "loinc_answer_phq": "LA6568-5", "display_es": "Ningún día", "days_map": "0 días"},
+    {"value": 1, "loinc_answer_phq": "LA6569-3", "display_es": "Varios días", "days_map": "1–6 días"},
+    {"value": 2, "loinc_answer_phq": "LA6570-1", "display_es": "Más de la mitad de los días", "days_map": "7–11 días"},
+    {"value": 3, "loinc_answer_phq": "LA6571-9", "display_es": "Casi todos los días", "days_map": "12–14 días"}
+  ],
+  "functional_difficulty_options_ordinal": [
+    {"value": 0, "loinc_answer_diff": "LA6572-7", "display_en": "Not difficult at all", "display_es": "No ha sido difícil"},
+    {"value": 1, "loinc_answer_diff": "LA6573-5", "display_en": "Somewhat difficult", "display_es": "Un poco difícil"},
+    {"value": 2, "loinc_answer_diff": "LA6575-0", "display_en": "Very difficult", "display_es": "Muy difícil"},
+    {"value": 3, "loinc_answer_diff": "LA6574-3", "display_en": "Extremely difficult", "display_es": "Extremadamente difícil"}
+  ]
+}

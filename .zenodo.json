@@ -1,0 +1,32 @@
+{
+  "title": "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server (BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS)",
+  "upload_type": "software",
+  "description": "Open-source zero-dependency Python package and Model Context Protocol (MCP) server for deterministic Spanish psychometric scoring, Hispanic empirical norms lookup, PROsetta Stone PROMIS T conversion, IRT-EAP longitudinal RCI/MCID, Item-9 clinical safety interlocks, and HL7 FHIR R4 / LOINC mapping.",
+  "creators": [
+    {
+      "name": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "orcid": "0009-0001-3526-946X"
+    }
+  ],
+  "license": "MIT",
+  "language": "spa",
+  "keywords": [
+    "psychometrics",
+    "psicometria",
+    "PHQ-9",
+    "GAD-7",
+    "PHQ-ADS",
+    "Big Five",
+    "IPIP-NEO-120",
+    "MCP",
+    "LOINC",
+    "FHIR",
+    "open science"
+  ],
+  "communities": [
+    {
+      "identifier": "psicometria-abierta"
+    }
+  ]
+}

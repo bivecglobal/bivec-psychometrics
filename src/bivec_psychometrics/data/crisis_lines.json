@@ -1,0 +1,55 @@
+{
+  "disclaimer": "Ante cualquier respuesta >= 1 en el Ítem 9 del PHQ-9 (ideación de muerte o autolesión), activar valoración directa de seguridad y facilitar líneas gratuitas de atención en crisis. Este paquete es una utilidad de calificación y tamizaje; no sustituye valoración médica ni psiquiátrica de urgencia.",
+  "countries": [
+    {
+      "iso": "EC",
+      "country": "Ecuador",
+      "line": "171 opción 6 (MSP) · Emergencias 911"
+    },
+    {
+      "iso": "PE",
+      "country": "Perú",
+      "line": "113 opción 5 (MINSA) · WhatsApp 955 557 000"
+    },
+    {
+      "iso": "CO",
+      "country": "Colombia",
+      "line": "106 (Línea Nacional) · Línea 192 opción 4"
+    },
+    {
+      "iso": "MX",
+      "country": "México",
+      "line": "800 911 2000 (Línea de la Vida 24/7)"
+    },
+    {
+      "iso": "ES",
+      "country": "España",
+      "line": "024 (Línea de atención a la conducta suicida)"
+    },
+    {
+      "iso": "AR",
+      "country": "Argentina",
+      "line": "135 (CABA/GBA) · 0800 345 1435 (todo el país)"
+    },
+    {
+      "iso": "CL",
+      "country": "Chile",
+      "line": "*4141 (Línea de Prevención del Suicidio MINSAL)"
+    },
+    {
+      "iso": "UY",
+      "country": "Uruguay",
+      "line": "0800 0767 · *0767 (ASSE 24/7)"
+    },
+    {
+      "iso": "CR",
+      "country": "Costa Rica",
+      "line": "800-273-7869 · Emergencias 911"
+    },
+    {
+      "iso": "US",
+      "country": "Estados Unidos (Español)",
+      "line": "988 (Presione 2 para español · 24/7)"
+    }
+  ]
+}
