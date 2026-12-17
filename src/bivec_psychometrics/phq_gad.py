@@ -363,7 +363,7 @@ def build_fhir_observation_bundle(scored: Dict[str, Any]) -> Dict[str, Any]:
         entries.append({"resource": obs})
 
     add_obs("44261-6", "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]", scored.get("phq9_score"), scored.get("phq9_band"))
-    add_obs("44261-6", "PHQ-8 total score (epidemiological, without Item 9)", scored.get("phq8_score") if scored.get("phq9_score") is None else None, scored.get("phq8_band"))
+    add_obs("94328-2", "Patient Health Questionnaire 8 item (PHQ-8) total score [Reported]", scored.get("phq8_score") if scored.get("phq9_score") is None else None, scored.get("phq8_band"))
     add_obs("70274-6", "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]", scored.get("gad7_score"), scored.get("gad7_band"))
     if scored.get("item9_alert"):
         entries.append({

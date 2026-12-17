@@ -5,6 +5,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-166534.svg)](pyproject.toml)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bivecglobal/bivec-psychometrics/blob/main/notebooks/BIVEC_Calificador_Tesis_Colab.ipynb)
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-142B47.svg)](server.json)
+[![Instalar en Cursor](https://img.shields.io/badge/Cursor-Instalar_BIVEC_MCP-000000?style=flat)](cursor://anysphere.cursor-deeplink/mcp/install?name=bivec&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBpLnNvbW9zYml2ZWMuY29tL21jcCJ9)
+[![Instalar en VS Code](https://img.shields.io/badge/VS_Code-Instalar_BIVEC_MCP-007ACC?style=flat)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bivec%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.somosbivec.com%252Fmcp%2522%257D)
 
 **Paquete Python unificado (cero dependencias externas) + Servidor oficial Model Context Protocol (MCP)** desarrollado por **[BIVEC Open Lab](https://somosbivec.com/)** para calificación determinística, consulta de baremos hispanos auditados, conversión PROMIS T (PROsetta Stone), cambio longitudinal RCI/MCID e interoperabilidad clínica HL7 FHIR R4 / LOINC con **arquitectura 0 PII** (cero datos personales).
 
