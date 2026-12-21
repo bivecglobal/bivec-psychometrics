@@ -1,16 +1,29 @@
-# `bivec-psychometrics` — Motor Psicométrico Determinístico en Español y Servidor MCP Abierto
+# `bivec-psychometrics`: Motor Psicométrico Determinístico en Español y Servidor MCP Abierto
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0F766E.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-142B47.svg)](https://pypi.org/project/bivec-psychometrics/)
-[![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-166534.svg)](pyproject.toml)
+*Paquete Python unificado (cero dependencias externas) y Servidor Model Context Protocol (MCP) oficial de BIVEC Open Lab para calificación exacta sin alucinaciones, baremos hispanos auditados, PROMIS T, RCI/MCID e interoperabilidad HL7 FHIR R4 / LOINC.*
+
+[![License: MIT](https://img.shields.io/badge/Licencia-MIT-0F766E?style=flat-square)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-142B47?style=flat-square)](https://pypi.org/project/bivec-psychometrics/)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencias-0_externas-166534?style=flat-square)](pyproject.toml)
+[![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05_%7C_2025--03--26-1e3a8a?style=flat-square)](server.json)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0001--3526--946X-475569?style=flat-square)](https://orcid.org/0009-0001-3526-946X)
+[![Portal BIVEC](https://img.shields.io/badge/Portal-somosbivec.com-0F766E?style=flat-square)](https://somosbivec.com/)
+
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/bivecglobal/bivec-psychometrics/blob/main/notebooks/BIVEC_Calificador_Tesis_Colab.ipynb)
-[![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-142B47.svg)](server.json)
-[![Instalar en Cursor](https://img.shields.io/badge/Cursor-Instalar_BIVEC_MCP-000000?style=flat)](cursor://anysphere.cursor-deeplink/mcp/install?name=bivec&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBpLnNvbW9zYml2ZWMuY29tL21jcCJ9)
-[![Instalar en VS Code](https://img.shields.io/badge/VS_Code-Instalar_BIVEC_MCP-007ACC?style=flat)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bivec%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.somosbivec.com%252Fmcp%2522%257D)
+[![Instalar en Cursor](https://img.shields.io/badge/Cursor-Instalar_BIVEC_MCP-000000?style=flat-square)](cursor://anysphere.cursor-deeplink/mcp/install?name=bivec&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXBpLnNvbW9zYml2ZWMuY29tL21jcCJ9)
+[![Instalar en VS Code](https://img.shields.io/badge/VS_Code-Instalar_BIVEC_MCP-007ACC?style=flat-square)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522bivec%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.somosbivec.com%252Fmcp%2522%257D)
 
-**Paquete Python unificado (cero dependencias externas) + Servidor oficial Model Context Protocol (MCP)** desarrollado por **[BIVEC Open Lab](https://somosbivec.com/)** para calificación determinística, consulta de baremos hispanos auditados, conversión PROMIS T (PROsetta Stone), cambio longitudinal RCI/MCID e interoperabilidad clínica HL7 FHIR R4 / LOINC con **arquitectura 0 PII** (cero datos personales).
+| Qué necesitas hacer ahora | Recurso Oficial | Contenido |
+| :--- | :--- | :--- |
+| **Instalar en Python (CLI / API)** | [`pip install bivec-psychometrics`](#instalación-rápida) | Calificación determinista Big Five (BF-ES) y PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS sin dependencias externas. |
+| **Conectar a tu agente IA (MCP)** | [**Endpoint remoto `api.somosbivec.com/mcp`**](#uso-como-servidor-mcp-claude-desktop-cursor-antigravity-vs-code) | 7 herramientas MCP y 4 recursos en vivo para evitar alucinaciones de baremos o percentiles. |
+| **Calificar tesis sin instalar nada** | [**Abrir Notebook Oficial en Google Colab**](https://colab.research.google.com/github/bivecglobal/bivec-psychometrics/blob/main/notebooks/BIVEC_Calificador_Tesis_Colab.ipynb) | Sube tu CSV de respuestas y descarga puntajes, percentiles y controles de calidad en 1 clic. |
+| **Aplicar tests en navegador (0 PII)** | [**Portal Web BIVEC Open Lab (`somosbivec.com`)**](https://somosbivec.com/) | Aplicadores gratuitos, manuales PDF con DOI y 8 calculadoras APA 7 para tesis. |
+| **Descargar datasets en Hugging Face** | [**`open-norms-es`**](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [**`bivec-clinical-safety-eval-es`**](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) | Baremos abiertos en Parquet/CSV y benchmark determinista de seguridad clínica IA en español (400 casos). |
 
-> **Alcance clínico y legal:** Herramienta abierta para investigación académica, tesis, docencia, tamizaje estandarizado e ingeniería clínica reproducible (utilidad de calificación; no constituye historia clínica ni diagnóstico médico o psiquiátrico).
+**Autor:** Jaime Alexander Imbaquingo Castro · **BIVEC Open Lab** (Ecuador, 2026) · **Versión:** 0.1.0
+
+> **Alcance clínico y legal:** Herramienta abierta para investigación académica, tesis, docencia, tamizaje estandarizado e ingeniería clínica reproducible (utilidad de calificación con arquitectura **0 PII**; no constituye historia clínica ni diagnóstico médico o psiquiátrico).
 
 ---
 
@@ -67,19 +80,19 @@ O sin instalación permanente usando `uvx`:
 ```
 
 ### Herramientas MCP expuestas (7)
-1. `list_bivec_instruments` — Catálogo canónico de instrumentos abiertos, licencias DSpace y metadatos.
-2. `score_phq_gad` — Calificación exacta PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS (`ROUND_HALF_UP`), alerta innegociable Ítem 9 + líneas de crisis en 10 países, algoritmo dual DSM-5, PROMIS T y percentil hispano.
-3. `calculate_phq_gad_rci` — Seguimiento longitudinal: *Z*-RCI individualizado por TRI-EAP (95 %), MCID ≥ 20 %, respuesta ≥ 50 %, remisión (< 10) y advertencia Shrout (≤ 7 días).
-4. `lookup_spanish_norms` — Consulta exacta de los 27 estratos normativos bloqueados en `open_norms_es.csv`.
-5. `score_big_five_bf_es` — Calificación exacta de 120 ítems (55 inversos), 30 facetas, 5 dominios OCEAN, POMP, T y controles de validez (`LongString`, `IRV`, omisiones).
-6. `get_apa7_and_ethics` — Cita APA 7 verificada, DOIs primarios y párrafo CEISH/IRB listo para copiar en protocolos de tesis.
-7. `build_fhir_observation_bundle` — Genera un `Bundle` HL7 FHIR R4 sin PII con códigos LOINC (`44261-6`, `70274-6`, y `DetectedIssue` `44260-8` si Ítem 9 ≥ 1).
+1. `list_bivec_instruments`: Catálogo canónico de instrumentos abiertos, licencias DSpace y metadatos.
+2. `score_phq_gad`: Calificación exacta PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS (`ROUND_HALF_UP`), alerta innegociable Ítem 9 + líneas de crisis en 10 países, algoritmo dual DSM-5, PROMIS T y percentil hispano.
+3. `calculate_phq_gad_rci`: Seguimiento longitudinal: *Z*-RCI individualizado por TRI-EAP (95 %), MCID ≥ 20 %, respuesta ≥ 50 %, remisión (< 10) y advertencia Shrout (≤ 7 días).
+4. `lookup_spanish_norms`: Consulta exacta de los 27 estratos normativos bloqueados en `open_norms_es.csv`.
+5. `score_big_five_bf_es`: Calificación exacta de 120 ítems (55 inversos), 30 facetas, 5 dominios OCEAN, POMP, T y controles de validez (`LongString`, `IRV`, omisiones).
+6. `get_apa7_and_ethics`: Cita APA 7 verificada, DOIs primarios y párrafo CEISH/IRB listo para copiar en protocolos de tesis.
+7. `build_fhir_observation_bundle`: Genera un `Bundle` HL7 FHIR R4 sin PII con códigos LOINC (`44261-6`, `70274-6`, y `DetectedIssue` `44260-8` si Ítem 9 ≥ 1).
 
 ### Recursos MCP expuestos (4)
-- `bivec://catalog/instruments`
-- `bivec://norms/phq-gad-strata`
-- `bivec://safety/crisis-lines-es`
-- `bivec://standards/loinc-fhir`
+* `bivec://catalog/instruments`
+* `bivec://norms/phq-gad-strata`
+* `bivec://safety/crisis-lines-es`
+* `bivec://standards/loinc-fhir`
 
 ---
 
@@ -124,20 +137,33 @@ bivec-score phq-gad respuestas_phq.csv calificado_phq.csv --stratum-phq CALI_UNI
 python -m unittest discover -s tests -v
 ```
 
-- **28/28 Vectores de Oro** de `BIVEC-MT-02 v1.0` (`ROUND_HALF_UP`, prorrateo, bloqueo de imputación del Ítem 9, Bitmask 1–64, algoritmo dual DSM-5, PROMIS T, TRI-EAP y RCI) con tolerancia `0.0000`.
-- **Paridad Big Five BF-ES v1.3.0** (inversión de 55 ítems, 30 facetas, 5 dominios, POMP, T, LongString e IRV).
-- **Prueba real de protocolo MCP `stdio`** (handshake JSON-RPC 2.0, las 7 herramientas y los 4 recursos).
+* **28/28 Vectores de Oro** de `BIVEC-MT-02 v1.0` (`ROUND_HALF_UP`, prorrateo, bloqueo de imputación del Ítem 9, Bitmask 1–64, algoritmo dual DSM-5, PROMIS T, TRI-EAP y RCI) con tolerancia `0.0000`.
+* **Paridad Big Five BF-ES v1.3.0** (inversión de 55 ítems, 30 facetas, 5 dominios, POMP, T, LongString e IRV).
+* **Prueba real de protocolo MCP `stdio`** (handshake JSON-RPC 2.0, las 7 herramientas y los 4 recursos).
 
 ---
 
 ## Transparencia metodológica y declaración de uso de IA (COPE / ICMJE)
 
-- **Nivel de verificación:** Nivel 1 — Código y baremos 100 % auditables públicamente con pruebas determinísticas abiertas. Los manuales asociados constituyen documentación técnica abierta independiente.
-- **Declaración de asistencia con IA (COPE / ICMJE):** Se emplearon modelos de lenguaje como apoyo en desarrollo de software, pruebas automatizadas y edición técnica. Ningún sistema de IA figura como autor; el responsable técnico (Jaime Alexander Imbaquingo Castro, ORCID `0009-0001-3526-946X`) verificó determinísticamente todas las claves de calificación, normas y referencias primarias y asume el 100 % de la responsabilidad.
+* **Nivel de verificación:** Nivel 1 (código y baremos 100 % auditables públicamente con pruebas determinísticas abiertas). Los manuales asociados constituyen documentación técnica abierta independiente.
+* **Declaración de asistencia con IA (COPE / ICMJE):** Se emplearon modelos de lenguaje como apoyo en desarrollo de software, pruebas automatizadas y edición técnica. Ningún sistema de IA figura como autor; el responsable técnico (Jaime Alexander Imbaquingo Castro, ORCID `0009-0001-3526-946X`) verificó determinísticamente todas las claves de calificación, normas y referencias primarias y asume el 100 % de la responsabilidad.
 
 ## Licencias y citación
 
-- **Código y servidor MCP:** MIT License.
-- **Ítems originales (no re-licenciados):** IPIP-NEO-120 en dominio público (`CC0 1.0`; Johnson, 2014; Goldberg et al., 2006); PHQ-9 y GAD-7 liberados para uso libre sin regalías ni permiso previo por Pfizer Inc. (2010; Kroenke et al., 2001, 2016; Spitzer et al., 2006).
-- **Citación sugerida (APA 7):**
-  > Imbaquingo Castro, J. A. (2026). *bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server* (Versión 0.1.0) [Software]. BIVEC Open Lab. https://github.com/bivecglobal/bivec-psychometrics · https://somosbivec.com/
+* **Código y servidor MCP:** MIT License.
+* **Ítems originales (no re-licenciados):** IPIP-NEO-120 en dominio público (`CC0 1.0`; Johnson, 2014; Goldberg et al., 2006); PHQ-9 y GAD-7 liberados para uso libre sin regalías ni permiso previo por Pfizer Inc. (2010; Kroenke et al., 2001, 2016; Spitzer et al., 2006).
+* **Citación sugerida (APA 7):**
+  > Imbaquingo Castro, J. A. (2026). *bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server* (Versión 0.1.0) [Software]. BIVEC Open Lab. https://github.com/bivecglobal/bivec-psychometrics
+
+---
+
+## Ecosistema BIVEC Open Lab
+
+| Módulo | Enlace Web Oficial | Repositorio / Dataset |
+| :--- | :--- | :--- |
+| **Portal Principal BIVEC Open Lab** | [somosbivec.com](https://somosbivec.com/) | [bivecglobal/bivecglobal.github.io](https://github.com/bivecglobal/bivecglobal.github.io) |
+| **Personalidad Big Five (BF-ES · DOI Zenodo)** | [somosbivec.com/big-five/](https://somosbivec.com/big-five/) | [bivecglobal/test-big-five-es](https://github.com/bivecglobal/test-big-five-es) |
+| **Depresión y Ansiedad (PHQ-9 / GAD-7 · DOI Figshare)** | [somosbivec.com/phq-gad/](https://somosbivec.com/phq-gad/) | [bivecglobal/bivec-phq-ads-es](https://github.com/bivecglobal/bivec-phq-ads-es) |
+| **Orientación Vocacional (Holland RIASEC + Big Five)** | [somosbivec.com/orientacion-vocacional/](https://somosbivec.com/orientacion-vocacional/) | [bivecglobal/bivec-vocacional-riasec-es](https://github.com/bivecglobal/bivec-vocacional-riasec-es) |
+| **8 Calculadoras APA 7 y Verificador `/v/`** | [somosbivec.com/herramientas/](https://somosbivec.com/herramientas/) | [somosbivec.com/v/](https://somosbivec.com/v/) |
+| **Datasets y Benchmarks en Hugging Face** | [open-norms-es](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) | [bivec-clinical-safety-eval-es](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) |

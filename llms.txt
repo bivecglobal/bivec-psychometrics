@@ -1,0 +1,29 @@
+# bivec-psychometrics · Motor Psicométrico Determinístico en Español y Servidor MCP
+
+> Paquete Python oficial de BIVEC Open Lab (0 dependencias externas) + Servidor Model Context Protocol (MCP) en https://api.somosbivec.com/mcp y transporte local stdio (`bivec-mcp`). Diseñado para que agentes de IA, investigadores y sistemas de salud califiquen instrumentos psicométricos en español sin alucinaciones de baremos, percentiles ni inversiones de reactivos (arquitectura 0 PII).
+
+## Endpoints y enlaces canónicos
+- Portal web oficial: https://somosbivec.com/
+- Servidor MCP remoto (Streamable HTTP): https://api.somosbivec.com/mcp
+- Documentación REST / OpenAPI: https://api.somosbivec.com/
+- Repositorio GitHub: https://github.com/bivecglobal/bivec-psychometrics
+- Datasets normativos en Hugging Face: https://huggingface.co/datasets/bivec-open-lab/open-norms-es
+- Benchmark determinista de seguridad clínica IA (400 casos en español): https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es
+
+## Herramientas MCP (7)
+- `list_bivec_instruments`: Catálogo de instrumentos abiertos, licencias y DOIs.
+- `score_phq_gad`: Calificación PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS (`ROUND_HALF_UP`), alerta obligatoria Ítem 9 sin imputación, líneas de crisis en 10 países, PROMIS T y baremos hispanos (N = 275.908).
+- `calculate_phq_gad_rci`: Seguimiento longitudinal Z-RCI individualizado por TRI-EAP (95 %), MCID >= 20 %, respuesta >= 50 %, remisión (< 10).
+- `lookup_spanish_norms`: Consulta exacta de los 27 estratos bloqueados de baremos hispanos.
+- `score_big_five_bf_es`: Calificación exacta BF-ES / IPIP-NEO-120 (55 ítems inversos, 30 facetas, 5 dominios OCEAN, POMP, T, LongString, IRV).
+- `get_apa7_and_ethics`: Citas APA 7 verificadas, DOIs oficiales y párrafos CEISH/IRB.
+- `build_fhir_observation_bundle`: Bundle HL7 FHIR R4 sin PII con códigos LOINC (44261-6, 70274-6, DetectedIssue 44260-8).
+
+## Manuales técnicos citables asociados
+- Big Five BF-ES v1.3.0: DOI https://doi.org/10.5281/zenodo.25072172 (OpenAlex W7250721713)
+- PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS v1.0 (`BIVEC-MT-02`): DOI https://doi.org/10.6084/m9.figshare.35444722 (OpenAlex W7253333316)
+
+## Autoría y licencia
+- Autor: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X)
+- Organización: BIVEC Open Lab (Ecuador)
+- Licencia de código y servidor MCP: MIT License.

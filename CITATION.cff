@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server (BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS)"
-message: "Si utiliza este paquete Python o su servidor MCP en investigación, tesis o software, cite esta herramienta junto con los autores originales de cada escala (Johnson 2014 / Goldberg IPIP; Kroenke et al. 2001, 2016; Spitzer et al. 2006)."
+message: "Si utiliza este paquete Python o su servidor MCP en investigación, tesis o software, cite esta herramienta junto con los manuales técnicos y autores originales de cada escala (Johnson 2014 / Goldberg IPIP; Kroenke et al. 2001, 2016; Spitzer et al. 2006)."
 type: software
 version: "0.1.0"
 date-released: "2026-12-16"
@@ -24,3 +24,26 @@ keywords:
   - Model Context Protocol
   - LOINC
   - FHIR
+  - Spanish
+  - zero-PII
+references:
+  - type: report
+    title: "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.3.0"
+    doi: "10.5281/zenodo.25072172"
+    url: "https://doi.org/10.5281/zenodo.25072172"
+  - type: report
+    title: "Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.6084/m9.figshare.35444722"
+    url: "https://doi.org/10.6084/m9.figshare.35444722"
