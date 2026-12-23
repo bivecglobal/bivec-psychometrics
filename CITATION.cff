@@ -1,18 +1,18 @@
 cff-version: 1.2.0
-title: "BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español"
-message: "If you use the BIVEC Open Lab web platform, calculators, API/MCP, or cryptographic verification protocol in your research or thesis, please cite the software using these metadata. For specific psychometric instruments, always co-cite the primary scale authors and the corresponding BIVEC technical manual with DOI."
+title: "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server"
+message: "If you use bivec-psychometrics or its MCP server in your research, software, or thesis, please cite the software using these metadata and co-cite the corresponding primary scale authors and BIVEC technical manual with DOI."
 type: software
-version: "1.7.0"
+version: "0.1.0"
 date-released: "2026-12-23"
 license: MIT
 url: "https://somosbivec.com/"
-repository-code: "https://github.com/bivecglobal/bivecglobal.github.io"
+repository-code: "https://github.com/bivecglobal/bivec-psychometrics"
 authors:
   - family-names: "Imbaquingo Castro"
     given-names: "Jaime Alexander"
     orcid: "https://orcid.org/0009-0001-3526-946X"
     affiliation: "BIVEC Open Lab"
-    email: "somosbivec@gmail.com"
+    email: "lab@somosbivec.com"
 keywords:
   - psychometrics
   - psicometria

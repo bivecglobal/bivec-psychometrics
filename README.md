@@ -1,13 +1,15 @@
+<!-- mcp-name: io.github.bivecglobal/bivec-psychometrics -->
+
 > **4 Manuales Técnicos Oficiales con DOI:** Big Five [`10.5281/zenodo.25072172`](https://doi.org/10.5281/zenodo.25072172) · PHQ-9/GAD-7 [`10.6084/m9.figshare.35444722`](https://doi.org/10.6084/m9.figshare.35444722) · Holland Vocacional [`10.6084/m9.figshare.35481298`](https://doi.org/10.6084/m9.figshare.35481298) · Burnout CBI-19 + REGEMA [`10.6084/m9.figshare.35481310`](https://doi.org/10.6084/m9.figshare.35481310) · Remote MCP (11 herramientas): `https://api.somosbivec.com/mcp`
 
 # `bivec-psychometrics`: Motor Psicométrico Determinístico en Español y Servidor MCP Abierto
 
 *Paquete Python unificado (cero dependencias externas) y Servidor Model Context Protocol (MCP) oficial de BIVEC Open Lab para calificación exacta sin alucinaciones, baremos hispanos auditados, PROMIS T, RCI/MCID e interoperabilidad HL7 FHIR R4 / LOINC.*
 
-[![License: MIT](https://img.shields.io/badge/Licencia-MIT-0F766E?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/Licencia-MIT-0F766E?style=flat-square)](https://github.com/bivecglobal/bivec-psychometrics/blob/main/LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-142B47?style=flat-square)](https://pypi.org/project/bivec-psychometrics/)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencias-0_externas-166534?style=flat-square)](pyproject.toml)
-[![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05_%7C_2025--03--26-1e3a8a?style=flat-square)](server.json)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencias-0_externas-166534?style=flat-square)](https://github.com/bivecglobal/bivec-psychometrics/blob/main/pyproject.toml)
+[![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05_%7C_2025--03--26-1e3a8a?style=flat-square)](https://github.com/bivecglobal/bivec-psychometrics/blob/main/server.json)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--3526--946X-475569?style=flat-square)](https://orcid.org/0009-0001-3526-946X)
 [![Portal BIVEC](https://img.shields.io/badge/Portal-somosbivec.com-0F766E?style=flat-square)](https://somosbivec.com/)
 
@@ -18,10 +20,10 @@
 | Qué necesitas hacer ahora | Recurso Oficial | Contenido |
 | :--- | :--- | :--- |
 | **Instalar en Python (CLI / API)** | [`pip install bivec-psychometrics`](#instalación-rápida) | Calificación determinista Big Five (BF-ES) y PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS sin dependencias externas. |
-| **Conectar a tu agente IA (MCP)** | [**Endpoint remoto `api.somosbivec.com/mcp`**](#uso-como-servidor-mcp-claude-desktop-cursor-antigravity-vs-code) | 7 herramientas MCP y 4 recursos en vivo para evitar alucinaciones de baremos o percentiles. |
+| **Conectar a tu agente IA (MCP)** | [**Endpoint remoto `api.somosbivec.com/mcp`**](#uso-como-servidor-mcp-claude-desktop-cursor-antigravity-vs-code) | 7 herramientas MCP locales (`bivec-mcp` v0.1.0) y 11 herramientas en el endpoint remoto para evitar alucinaciones de baremos o percentiles. |
 | **Calificar tesis sin instalar nada** | [**Abrir Notebook Oficial en Google Colab**](https://colab.research.google.com/github/bivecglobal/bivec-psychometrics/blob/main/notebooks/BIVEC_Calificador_Tesis_Colab.ipynb) | Sube tu CSV de respuestas y descarga puntajes, percentiles y controles de calidad en 1 clic. |
 | **Aplicar tests en navegador (0 PII)** | [**Portal Web BIVEC Open Lab (`somosbivec.com`)**](https://somosbivec.com/) | Aplicadores gratuitos, manuales PDF con DOI y 17 calculadoras APA 7 para tesis. |
-| **Descargar datasets en Hugging Face** | [**`open-norms-es`**](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [**`bivec-clinical-safety-eval-es`**](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) | Baremos abiertos en Parquet/CSV y benchmark determinista de seguridad clínica IA en español (400 casos). |
+| **Descargar datasets en Hugging Face** | [**`open-norms-es`**](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [**Space `psychometrics-es`**](https://huggingface.co/spaces/bivec-open-lab/psychometrics-es) | Baremos abiertos en CSV/Parquet (PHQ-9/GAD-7, Big Five, RIASEC y REGEMA CBI-19) y demo interactiva 0 PII. |
 
 **Autor:** Jaime Alexander Imbaquingo Castro · **BIVEC Open Lab** (Ecuador, 2026) · **Versión:** 0.1.0
 
@@ -167,5 +169,6 @@ python -m unittest discover -s tests -v
 | **Personalidad Big Five (BF-ES · DOI Zenodo)** | [somosbivec.com/big-five/](https://somosbivec.com/big-five/) | [bivecglobal/test-big-five-es](https://github.com/bivecglobal/test-big-five-es) |
 | **Depresión y Ansiedad (PHQ-9 / GAD-7 · DOI Figshare)** | [somosbivec.com/phq-gad/](https://somosbivec.com/phq-gad/) | [bivecglobal/bivec-phq-ads-es](https://github.com/bivecglobal/bivec-phq-ads-es) |
 | **Orientación Vocacional (Holland RIASEC + Big Five)** | [somosbivec.com/orientacion-vocacional/](https://somosbivec.com/orientacion-vocacional/) | [bivecglobal/bivec-vocacional-riasec-es](https://github.com/bivecglobal/bivec-vocacional-riasec-es) |
-| **8 Calculadoras APA 7 y Verificador `/v/`** | [somosbivec.com/herramientas/](https://somosbivec.com/herramientas/) | [somosbivec.com/v/](https://somosbivec.com/v/) |
-| **Datasets y Benchmarks en Hugging Face** | [open-norms-es](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) | [bivec-clinical-safety-eval-es](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) |
+| **Burnout Laboral (CBI-19 + REGEMA · DOI Figshare)** | [somosbivec.com/burnout-laboral/](https://somosbivec.com/burnout-laboral/) | [bivecglobal/bivec-burnout-cbi19-es](https://github.com/bivecglobal/bivec-burnout-cbi19-es) |
+| **17 Calculadoras APA 7 y Verificador `/v/`** | [somosbivec.com/herramientas/](https://somosbivec.com/herramientas/) | [somosbivec.com/v/](https://somosbivec.com/v/) |
+| **Dataset y Space en Hugging Face** | [open-norms-es](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) | [psychometrics-es](https://huggingface.co/spaces/bivec-open-lab/psychometrics-es) |

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68.0"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,10 +7,11 @@ name = "bivec-psychometrics"
 version = "0.1.0"
 description = "Deterministic Spanish psychometric scoring, Hispanic empirical norms, RCI/PROMIS T, HL7 FHIR/LOINC, and open MCP Server for Big Five (BF-ES / IPIP-NEO-120), PHQ-9, PHQ-8, GAD-7, and PHQ-ADS (0 PII, zero runtime dependencies)."
 readme = "README.md"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.9"
 authors = [
-  {name = "Jaime Alexander Imbaquingo Castro", email = "somosbivec@gmail.com"}
+  {name = "Jaime Alexander Imbaquingo Castro", email = "lab@somosbivec.com"}
 ]
 keywords = [
   "psychometrics", "psicometria", "spanish", "espanol",
@@ -21,7 +22,6 @@ classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Healthcare Industry",
-  "License :: OSI Approved :: MIT License",
   "Natural Language :: Spanish",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",

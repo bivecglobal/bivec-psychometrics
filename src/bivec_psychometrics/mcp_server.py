@@ -143,7 +143,7 @@ TOOLS: List[Dict[str, Any]] = [
             "properties": {
                 "instrument_id": {
                     "type": "string",
-                    "description": "'bf-es-1.3' (Big Five) or 'phq-gad-es-1.0' (PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS).",
+                    "description": "'bf-es-1.3' (Big Five), 'phq-gad-es-1.0' (PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS), 'onet-mini-ip-es-1.0' (Holland Vocational), or 'cbi-19-es-1.0' (Burnout CBI-19).",
                 }
             },
             "required": ["instrument_id"],
