@@ -1,3 +1,5 @@
+> **4 Manuales Técnicos Oficiales con DOI:** Big Five [`10.5281/zenodo.25072172`](https://doi.org/10.5281/zenodo.25072172) · PHQ-9/GAD-7 [`10.6084/m9.figshare.35444722`](https://doi.org/10.6084/m9.figshare.35444722) · Holland Vocacional [`10.6084/m9.figshare.35481298`](https://doi.org/10.6084/m9.figshare.35481298) · Burnout CBI-19 + REGEMA [`10.6084/m9.figshare.35481310`](https://doi.org/10.6084/m9.figshare.35481310) · Remote MCP (11 herramientas): `https://api.somosbivec.com/mcp`
+
 # `bivec-psychometrics`: Motor Psicométrico Determinístico en Español y Servidor MCP Abierto
 
 *Paquete Python unificado (cero dependencias externas) y Servidor Model Context Protocol (MCP) oficial de BIVEC Open Lab para calificación exacta sin alucinaciones, baremos hispanos auditados, PROMIS T, RCI/MCID e interoperabilidad HL7 FHIR R4 / LOINC.*
@@ -18,7 +20,7 @@
 | **Instalar en Python (CLI / API)** | [`pip install bivec-psychometrics`](#instalación-rápida) | Calificación determinista Big Five (BF-ES) y PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS sin dependencias externas. |
 | **Conectar a tu agente IA (MCP)** | [**Endpoint remoto `api.somosbivec.com/mcp`**](#uso-como-servidor-mcp-claude-desktop-cursor-antigravity-vs-code) | 7 herramientas MCP y 4 recursos en vivo para evitar alucinaciones de baremos o percentiles. |
 | **Calificar tesis sin instalar nada** | [**Abrir Notebook Oficial en Google Colab**](https://colab.research.google.com/github/bivecglobal/bivec-psychometrics/blob/main/notebooks/BIVEC_Calificador_Tesis_Colab.ipynb) | Sube tu CSV de respuestas y descarga puntajes, percentiles y controles de calidad en 1 clic. |
-| **Aplicar tests en navegador (0 PII)** | [**Portal Web BIVEC Open Lab (`somosbivec.com`)**](https://somosbivec.com/) | Aplicadores gratuitos, manuales PDF con DOI y 8 calculadoras APA 7 para tesis. |
+| **Aplicar tests en navegador (0 PII)** | [**Portal Web BIVEC Open Lab (`somosbivec.com`)**](https://somosbivec.com/) | Aplicadores gratuitos, manuales PDF con DOI y 17 calculadoras APA 7 para tesis. |
 | **Descargar datasets en Hugging Face** | [**`open-norms-es`**](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [**`bivec-clinical-safety-eval-es`**](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) | Baremos abiertos en Parquet/CSV y benchmark determinista de seguridad clínica IA en español (400 casos). |
 
 **Autor:** Jaime Alexander Imbaquingo Castro · **BIVEC Open Lab** (Ecuador, 2026) · **Versión:** 0.1.0

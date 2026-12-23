@@ -1,30 +1,36 @@
 cff-version: 1.2.0
-title: "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server (BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS)"
-message: "Si utiliza este paquete Python o su servidor MCP en investigación, tesis o software, cite esta herramienta junto con los manuales técnicos y autores originales de cada escala (Johnson 2014 / Goldberg IPIP; Kroenke et al. 2001, 2016; Spitzer et al. 2006)."
+title: "BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español"
+message: "If you use the BIVEC Open Lab web platform, calculators, API/MCP, or cryptographic verification protocol in your research or thesis, please cite the software using these metadata. For specific psychometric instruments, always co-cite the primary scale authors and the corresponding BIVEC technical manual with DOI."
 type: software
-version: "0.1.0"
-date-released: "2026-12-16"
+version: "1.7.0"
+date-released: "2026-12-23"
 license: MIT
-repository-code: "https://github.com/bivecglobal/bivec-psychometrics"
 url: "https://somosbivec.com/"
+repository-code: "https://github.com/bivecglobal/bivecglobal.github.io"
 authors:
   - family-names: "Imbaquingo Castro"
     given-names: "Jaime Alexander"
     orcid: "https://orcid.org/0009-0001-3526-946X"
     affiliation: "BIVEC Open Lab"
+    email: "somosbivec@gmail.com"
 keywords:
   - psychometrics
   - psicometria
+  - open science
+  - Spanish
+  - Big Five
+  - IPIP-NEO-120
   - PHQ-9
   - GAD-7
   - PHQ-ADS
-  - Big Five
-  - IPIP-NEO-120
-  - MCP
-  - Model Context Protocol
-  - LOINC
-  - FHIR
-  - Spanish
+  - Holland RIASEC
+  - ONET Mini-IP
+  - Copenhagen Burnout Inventory
+  - CBI-19
+  - REGEMA
+  - APA 7
+  - IRT
+  - RCI
   - zero-PII
 references:
   - type: report
@@ -37,8 +43,8 @@ references:
     version: "1.3.0"
     doi: "10.5281/zenodo.25072172"
     url: "https://doi.org/10.5281/zenodo.25072172"
-  - type: report
-    title: "Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento"
+  - type: book
+    title: "Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02 v1.0)"
     authors:
       - family-names: "Imbaquingo Castro"
         given-names: "Jaime Alexander"
@@ -47,3 +53,23 @@ references:
     version: "1.0.0"
     doi: "10.6084/m9.figshare.35444722"
     url: "https://doi.org/10.6084/m9.figshare.35444722"
+  - type: book
+    title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (BIVEC-MT-03 v1.0)"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.6084/m9.figshare.35481298"
+    url: "https://doi.org/10.6084/m9.figshare.35481298"
+  - type: book
+    title: "Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (BIVEC-MT-04 v1.0)"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.0.0"
+    doi: "10.6084/m9.figshare.35481310"
+    url: "https://doi.org/10.6084/m9.figshare.35481310"
