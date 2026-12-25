@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "bivec-psychometrics: Deterministic Spanish Psychometric Scoring Engine & Open MCP Server"
 message: "If you use bivec-psychometrics or its MCP server in your research, software, or thesis, please cite the software using these metadata and co-cite the corresponding primary scale authors and BIVEC technical manual with DOI."
 type: software
-version: "0.1.0"
-date-released: "2026-12-23"
+version: "1.1.0"
+date-released: "2026-12-25"
 license: MIT
 url: "https://somosbivec.com/"
 repository-code: "https://github.com/bivecglobal/bivec-psychometrics"

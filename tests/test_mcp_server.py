@@ -37,21 +37,32 @@ class TestMcpStdioServer(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 13, "method": "resources/read", "params": {"uri": "bivec://norms/phq-gad-strata"}},
             {"jsonrpc": "2.0", "id": 14, "method": "resources/read", "params": {"uri": "bivec://safety/crisis-lines-es"}},
             {"jsonrpc": "2.0", "id": 15, "method": "resources/read", "params": {"uri": "bivec://standards/loinc-fhir"}},
+            {"jsonrpc": "2.0", "id": 16, "method": "tools/call", "params": {"name": "score_rosenberg", "arguments": {"responses": [4, 4, 1, 4, 1, 4, 4, 1, 1, 1]}}},
+            {"jsonrpc": "2.0", "id": 17, "method": "tools/call", "params": {"name": "score_cbi19", "arguments": {"responses": [4, 4, 4, 4, 4, 4, 3, 3, 3, 2, 3, 3, 3, 2, 2, 2, 2, 2, 2]}}},
+            {"jsonrpc": "2.0", "id": 18, "method": "tools/call", "params": {"name": "score_holland", "arguments": {"responses": [5, 4, 3, 2, 1, 2] * 5}}},
         ]
         resps = self._run_session(reqs)
         by_id = {r["id"]: r for r in resps}
 
-        # 15 responses (notification id=None produces no response)
-        self.assertEqual(len(resps), 15)
+        # 18 responses (notification id=None produces no response)
+        self.assertEqual(len(resps), 18)
         self.assertEqual(by_id[1]["result"]["protocolVersion"], "2025-03-26")
-        self.assertEqual(len(by_id[3]["result"]["tools"]), 7)
+        self.assertEqual(len(by_id[3]["result"]["tools"]), 10)
         self.assertEqual(len(by_id[11]["result"]["resources"]), 4)
 
         # Verify tool outputs parsed cleanly & non-error
-        for tid in range(4, 11):
+        for tid in [4, 5, 6, 7, 8, 9, 10, 16, 17, 18]:
             self.assertFalse(by_id[tid]["result"]["isError"], msg=f"Tool call id={tid} failed")
             data = json.loads(by_id[tid]["result"]["content"][0]["text"])
             self.assertIsInstance(data, dict)
+
+        rses = json.loads(by_id[16]["result"]["content"][0]["text"])
+        self.assertEqual(rses["total"], 40)
+        cbi = json.loads(by_id[17]["result"]["content"][0]["text"])
+        self.assertEqual(cbi["scores"]["PB"], 75.0)
+        self.assertTrue(cbi["safety_alert_pb75"])
+        hol = json.loads(by_id[18]["result"]["content"][0]["text"])
+        self.assertEqual(hol["holland_code_3"], "RIA")
 
         # Verify Item 9 crisis protocol present on tool id=5
         phq_out = json.loads(by_id[5]["result"]["content"][0]["text"])

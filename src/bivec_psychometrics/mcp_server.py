@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 from . import __version__
 from .bf_es import score_bf_es
 from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
+from .extra_scales import score_cbi19, score_holland, score_rosenberg
 from .norms import get_loinc_mapping, list_strata, lookup_norm
 from .phq_gad import build_fhir_observation_bundle, calc_longitudinal_change, score_phq_gad
 
@@ -23,7 +24,7 @@ SERVER_INFO = {
     "version": __version__,
 }
 
-SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26"}
+SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26", "2025-11-25"}
 
 TOOLS: List[Dict[str, Any]] = [
     {
@@ -143,7 +144,7 @@ TOOLS: List[Dict[str, Any]] = [
             "properties": {
                 "instrument_id": {
                     "type": "string",
-                    "description": "'bf-es-1.3' (Big Five), 'phq-gad-es-1.0' (PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS), 'onet-mini-ip-es-1.0' (Holland Vocational), or 'cbi-19-es-1.0' (Burnout CBI-19).",
+                    "description": "'bf-es-1.3' (Big Five) or 'phq-gad-es-1.0' (PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS).",
                 }
             },
             "required": ["instrument_id"],
@@ -165,6 +166,58 @@ TOOLS: List[Dict[str, Any]] = [
                     "items": {"type": ["integer", "null"], "minimum": 0, "maximum": 3},
                 },
             },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "score_rosenberg",
+        "description": "Deterministically score the 10-item Spanish Rosenberg Self-Esteem Scale (RSES-10, 1..4 scale, items 3/5/8/9/10 reversed, range 10..40).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "responses": {
+                    "type": "array",
+                    "minItems": 10,
+                    "maxItems": 10,
+                    "items": {"type": "integer", "minimum": 1, "maximum": 4},
+                }
+            },
+            "required": ["responses"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "score_cbi19",
+        "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19: 13 or 19 items, 3 independent 0-100 subscales PB/WB/CB, PB >= 75 alert).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "responses": {
+                    "type": "array",
+                    "minItems": 13,
+                    "maxItems": 19,
+                    "items": {"type": ["integer", "null"]},
+                },
+                "include_client": {"type": "boolean", "default": True},
+            },
+            "required": ["responses"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "score_holland",
+        "description": "Deterministically score the 30-item O*NET Mini-IP Holland RIASEC vocational interest inventory (1..5 scale) and return the 3-letter Holland code.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "responses": {
+                    "type": "array",
+                    "minItems": 30,
+                    "maxItems": 30,
+                    "items": {"type": "integer", "minimum": 1, "maximum": 5},
+                }
+            },
+            "required": ["responses"],
             "additionalProperties": False,
         },
     },
@@ -234,6 +287,12 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
     if name == "build_fhir_observation_bundle":
         scored = score_phq_gad(phq=args.get("phq"), gad=args.get("gad"))
         return build_fhir_observation_bundle(scored)
+    if name == "score_rosenberg":
+        return score_rosenberg(args["responses"])
+    if name == "score_cbi19":
+        return score_cbi19(args["responses"], include_client=bool(args.get("include_client", True)))
+    if name == "score_holland":
+        return score_holland(args["responses"])
     raise ValueError(f"Unknown tool: {name}")
 
 
