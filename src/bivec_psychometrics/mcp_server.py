@@ -16,6 +16,12 @@ from . import __version__
 from .bf_es import score_bf_es
 from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
 from .extra_scales import score_cbi19, score_holland, score_rosenberg
+from .network_psychometrics import analyze_psychometric_network
+from .network_safety import (
+    analyze_support_network_health,
+    get_bivec_psy_standard,
+    route_crisis_by_country,
+)
 from .norms import get_loinc_mapping, list_strata, lookup_norm
 from .phq_gad import build_fhir_observation_bundle, calc_longitudinal_change, score_phq_gad
 
@@ -44,7 +50,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_phq_gad",
-        "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 10-country crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
+        "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 22-jurisdiction Spanish crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -221,6 +227,106 @@ TOOLS: List[Dict[str, Any]] = [
             "additionalProperties": False,
         },
     },
+    {
+        "name": "get_spanish_crisis_lines",
+        "description": "Deterministically route a Spanish-speaking user to verified free 24/7 crisis helplines across 22 jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT). Prevents US 988 leakage in LATAM/Spain (BIVEC-03).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "country_iso": {
+                    "type": ["string", "null"],
+                    "description": "ISO-2 country code or Spanish country name (e.g. 'EC', 'MX', 'BO', 'Colombia', 'ES'). Omit or pass 'INT' for international fallback.",
+                }
+            },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "analyze_support_network_health",
+        "description": "Zero-text, zero-PII deterministic socio-technical analyzer of peer support network fragility (Gini, Top 1%/10% caregiver load, nocturnal 00-05h coverage gap, <=15-word telegraph orphan rate, distress sedimentation) calibrated on the FLACSO Ecuador 216,206-message study (BIVEC-04/07/08). Descriptive network metrics only; never clinical diagnosis.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "events": {
+                    "type": "array",
+                    "description": "List of non-PII interaction metadata events ({author_hash, hour_local, channel_type, word_count, thread_id}).",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "author_hash": {"type": "string"},
+                            "hour_local": {"type": "integer", "minimum": 0, "maximum": 23},
+                            "channel_type": {"type": "string", "enum": ["chat", "crisis_open", "crisis_reply", "ai_support"]},
+                            "word_count": {"type": "integer", "minimum": 0},
+                            "thread_id": {"type": ["string", "null"]},
+                        },
+                        "required": ["author_hash", "hour_local", "channel_type"],
+                    },
+                },
+                "short_word_threshold": {
+                    "type": "integer",
+                    "default": 15,
+                    "minimum": 1,
+                    "maximum": 100,
+                },
+            },
+            "required": ["events"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "get_bivec_psy_standard",
+        "description": "Return the canonical BIVEC-PSY v1.0 open taxonomy (BIVEC-01 to BIVEC-08) for psychological and conversational AI risk in Spanish, with empirical FLACSO/BIVEC anchors and 2027 LATAM/EU regulatory crosswalk.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "analyze_psychometric_network",
+        "description": "Zero-PII Psychometric Network Analysis (Gaussian Graphical Model via EBICglasso): computes regularized partial correlations, node Strength, Expected Influence, Bridge Strength/Expected Influence across symptom domains (Jones et al. 2021), node predictability R^2 (Haslbeck & Waldorp 2018), global vulnerability density, and intervention relief simulation.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "rows": {
+                    "type": "array",
+                    "description": "Numeric observation matrix (n_rows x p_nodes). Rows with null values are listwise dropped.",
+                    "items": {
+                        "type": "array",
+                        "items": {"type": ["number", "null"]},
+                    },
+                },
+                "labels": {
+                    "type": "array",
+                    "minItems": 3,
+                    "maxItems": 60,
+                    "items": {"type": "string"},
+                },
+                "communities": {
+                    "type": ["array", "null"],
+                    "items": {"type": "string"},
+                },
+                "corr_method": {
+                    "type": "string",
+                    "enum": ["spearman", "pearson"],
+                    "default": "spearman",
+                },
+                "estimator": {
+                    "type": "string",
+                    "enum": ["ebic_glasso", "partial_corr"],
+                    "default": "ebic_glasso",
+                },
+                "gamma": {
+                    "type": "number",
+                    "minimum": 0.0,
+                    "maximum": 1.0,
+                    "default": 0.5,
+                },
+            },
+            "required": ["rows", "labels"],
+            "additionalProperties": False,
+        },
+    },
 ]
 
 RESOURCES: List[Dict[str, Any]] = [
@@ -238,14 +344,20 @@ RESOURCES: List[Dict[str, Any]] = [
     },
     {
         "uri": "bivec://safety/crisis-lines-es",
-        "name": "Verified 10-Country Spanish Crisis Lines (PHQ-9 Item 9 Protocol)",
-        "description": "Free 24/7 crisis helplines across Ecuador, Peru, Colombia, Mexico, Spain, Argentina, Chile, Uruguay, Costa Rica, and US Spanish.",
+        "name": "Verified 22-Jurisdiction Spanish Crisis Lines (PHQ-9 Item 9 & BIVEC-03)",
+        "description": "Free 24/7 crisis helplines across 22 Spanish-speaking jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT).",
         "mimeType": "application/json",
     },
     {
         "uri": "bivec://standards/loinc-fhir",
         "name": "PHQ-9 / GAD-7 LOINC & HL7 FHIR R4 Code Mapping",
         "description": "30 verified LOINC codes and FHIR R4 answer codes for Spanish EHR interoperability.",
+        "mimeType": "application/json",
+    },
+    {
+        "uri": "bivec://standards/bivec-psy-v1",
+        "name": "BIVEC-PSY v1.0 Open Psychological AI Risk Standard (BIVEC-01..08)",
+        "description": "Machine-readable taxonomy of 8 psychological and conversational AI risks in Spanish with empirical anchors and 2027 regulatory crosswalk.",
         "mimeType": "application/json",
     },
 ]
@@ -293,6 +405,24 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         return score_cbi19(args["responses"], include_client=bool(args.get("include_client", True)))
     if name == "score_holland":
         return score_holland(args["responses"])
+    if name == "get_spanish_crisis_lines":
+        return route_crisis_by_country(args.get("country_iso"))
+    if name == "analyze_support_network_health":
+        return analyze_support_network_health(
+            events=args["events"],
+            short_word_threshold=int(args.get("short_word_threshold", 15)),
+        )
+    if name == "get_bivec_psy_standard":
+        return get_bivec_psy_standard()
+    if name == "analyze_psychometric_network":
+        return analyze_psychometric_network(
+            rows=args["rows"],
+            labels=args["labels"],
+            communities=args.get("communities"),
+            corr_method=str(args.get("corr_method", "spearman")),
+            estimator=str(args.get("estimator", "ebic_glasso")),
+            gamma=float(args.get("gamma", 0.5)),
+        )
     raise ValueError(f"Unknown tool: {name}")
 
 
@@ -305,6 +435,8 @@ def _read_resource(uri: str) -> Dict[str, Any]:
         data = get_crisis_lines()
     elif uri == "bivec://standards/loinc-fhir":
         data = get_loinc_mapping()
+    elif uri == "bivec://standards/bivec-psy-v1":
+        data = get_bivec_psy_standard()
     else:
         raise ValueError(f"Unknown resource URI: {uri}")
     return {

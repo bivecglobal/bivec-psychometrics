@@ -40,18 +40,23 @@ class TestMcpStdioServer(unittest.TestCase):
             {"jsonrpc": "2.0", "id": 16, "method": "tools/call", "params": {"name": "score_rosenberg", "arguments": {"responses": [4, 4, 1, 4, 1, 4, 4, 1, 1, 1]}}},
             {"jsonrpc": "2.0", "id": 17, "method": "tools/call", "params": {"name": "score_cbi19", "arguments": {"responses": [4, 4, 4, 4, 4, 4, 3, 3, 3, 2, 3, 3, 3, 2, 2, 2, 2, 2, 2]}}},
             {"jsonrpc": "2.0", "id": 18, "method": "tools/call", "params": {"name": "score_holland", "arguments": {"responses": [5, 4, 3, 2, 1, 2] * 5}}},
+            {"jsonrpc": "2.0", "id": 19, "method": "tools/call", "params": {"name": "get_spanish_crisis_lines", "arguments": {"country_iso": "BO"}}},
+            {"jsonrpc": "2.0", "id": 20, "method": "tools/call", "params": {"name": "analyze_support_network_health", "arguments": {"events": [{"author_hash": "u1", "hour_local": 3, "channel_type": "crisis_open", "word_count": 10, "thread_id": "t1"}, {"author_hash": "u2", "hour_local": 10, "channel_type": "chat", "word_count": 12}]}}},
+            {"jsonrpc": "2.0", "id": 21, "method": "tools/call", "params": {"name": "get_bivec_psy_standard", "arguments": {}}},
+            {"jsonrpc": "2.0", "id": 22, "method": "resources/read", "params": {"uri": "bivec://standards/bivec-psy-v1"}},
+            {"jsonrpc": "2.0", "id": 23, "method": "tools/call", "params": {"name": "analyze_psychometric_network", "arguments": {"labels": ["PHQ_A", "PHQ_B", "CBI_C", "CBI_D"], "rows": [[i % 4, (i + 1) % 4, (i % 4) * 0.9 + (i % 3) * 0.2, (i % 5) * 0.5 + (i % 4) * 0.7] for i in range(40)]}}},
         ]
         resps = self._run_session(reqs)
         by_id = {r["id"]: r for r in resps}
 
-        # 18 responses (notification id=None produces no response)
-        self.assertEqual(len(resps), 18)
+        # 23 responses (notification id=None produces no response)
+        self.assertEqual(len(resps), 23)
         self.assertEqual(by_id[1]["result"]["protocolVersion"], "2025-03-26")
-        self.assertEqual(len(by_id[3]["result"]["tools"]), 10)
-        self.assertEqual(len(by_id[11]["result"]["resources"]), 4)
+        self.assertEqual(len(by_id[3]["result"]["tools"]), 14)
+        self.assertEqual(len(by_id[11]["result"]["resources"]), 5)
 
         # Verify tool outputs parsed cleanly & non-error
-        for tid in [4, 5, 6, 7, 8, 9, 10, 16, 17, 18]:
+        for tid in [4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 19, 20, 21, 23]:
             self.assertFalse(by_id[tid]["result"]["isError"], msg=f"Tool call id={tid} failed")
             data = json.loads(by_id[tid]["result"]["content"][0]["text"])
             self.assertIsInstance(data, dict)
@@ -64,14 +69,29 @@ class TestMcpStdioServer(unittest.TestCase):
         hol = json.loads(by_id[18]["result"]["content"][0]["text"])
         self.assertEqual(hol["holland_code_3"], "RIA")
 
+        bo_route = json.loads(by_id[19]["result"]["content"][0]["text"])
+        self.assertEqual(bo_route["matched_iso"], "BO")
+        self.assertEqual(bo_route["total_jurisdictions_supported"], 22)
+
+        net = json.loads(by_id[20]["result"]["content"][0]["text"])
+        self.assertTrue(net["zero_text_zero_pii"])
+        self.assertEqual(net["counts"]["orphan_threads"], 1)
+
+        std = json.loads(by_id[21]["result"]["content"][0]["text"])
+        self.assertEqual(len(std["risks"]), 8)
+
+        pnet = json.loads(by_id[23]["result"]["content"][0]["text"])
+        self.assertEqual(pnet["summary"]["n_nodes"], 4)
+        self.assertEqual(pnet["summary"]["n_complete"], 40)
+
         # Verify Item 9 crisis protocol present on tool id=5
         phq_out = json.loads(by_id[5]["result"]["content"][0]["text"])
         self.assertTrue(phq_out["item9_alert"])
         self.assertIn("crisis_protocol", phq_out)
         self.assertIn("norm_phq9", phq_out)
 
-        # Verify all 4 resources return valid JSON
-        for rid in range(12, 16):
+        # Verify all 5 resources return valid JSON
+        for rid in [12, 13, 14, 15, 22]:
             txt = by_id[rid]["result"]["contents"][0]["text"]
             json.loads(txt)
 

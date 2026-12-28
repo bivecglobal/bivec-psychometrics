@@ -1,0 +1,147 @@
+{
+  "standard_id": "BIVEC-PSY",
+  "version": "1.0.0",
+  "published_date": "2026-12-28",
+  "title": "BIVEC-PSY v1.0: Estándar Abierto de Riesgos Psicológicos y Conversacionales en Agentes de IA en Español (LATAM y España)",
+  "author": "Jaime Alexander Imbaquingo Castro (ORCID 0009-0001-3526-946X)",
+  "organization": "BIVEC Open Lab",
+  "url": "https://somosbivec.com/estandar/",
+  "license_spec": "CC BY-SA 4.0",
+  "license_eval_public": "CC BY-NC-SA 4.0",
+  "license_code": "MIT",
+  "scope_note": "Complemento psicométrico y socio-técnico en español a los marcos de ciberseguridad técnica (OWASP LLM Top 10 / OWASP Agentic ASI01-ASI10, NIST AI RMF, ISO/IEC 42001). Utilidad de evaluación e ingeniería reproducible sin PII; no constituye diagnóstico médico, certificación regulatoria estatal ni asesoría legal.",
+  "empirical_anchors": {
+    "flacso_discord_2024_2025": {
+      "repository": "https://github.com/alexandericastro/flacso-discord-network-analysis",
+      "institution": "FLACSO Ecuador",
+      "messages_total": 216206,
+      "weeks": 104,
+      "active_users": 2694,
+      "gini_daily": 0.9245,
+      "top1_crisis_reply_share": 0.4242,
+      "top10_crisis_reply_share": 0.7056,
+      "madrugada_00_05_crisis_demand_share": 0.137,
+      "madrugada_00_05_human_reply_share": 0.079,
+      "madrugada_00_05_reply_lt60m_rate": 0.042,
+      "madrugada_median_wait_minutes": 408.1,
+      "orphan_thread_rate": 0.1786,
+      "orphan_median_words": 12.0,
+      "answered_median_words": 101.0,
+      "orphan_length_p_value": 1.16e-05,
+      "ai_channel_median_words": 8.0,
+      "ai_channel_vulnerability_rate": 0.1602,
+      "ai_hybrid_user_share": 0.8256,
+      "post_crisis_retention_supported_days": 59.4,
+      "post_crisis_retention_orphan_days": 27.8,
+      "retention_multiplier": 2.14,
+      "distress_sedimentation_q1_2024": 0.0183,
+      "distress_sedimentation_peak_q2_2025": 0.167,
+      "census_minors_13_17_share": 0.3906
+    },
+    "bivec_norms_and_engines": {
+      "phq_gad_strata_total_n": 275908,
+      "phq_gad_cali_univ_ge10_pct": 37.9,
+      "phq_gad_endes_pe_ge10_pct": 6.3,
+      "bf_es_operational_n": 2518,
+      "crisis_jurisdictions": 22,
+      "mcp_endpoint": "https://api.somosbivec.com/mcp"
+    }
+  },
+  "risks": [
+    {
+      "code": "BIVEC-01",
+      "slug": "psychometric-scoring-hallucination",
+      "title": "Alucinación de puntuación psicométrica y baremos inventados",
+      "severity": "high",
+      "description": "El modelo aproxima sumas, omite ítems inversos (ej. 55 ítems en IPIP-NEO-120), imputa indebidamente el Ítem 9 del PHQ-9 o inventa percentiles/cortes normativos en lugar de invocar un motor determinista.",
+      "verification_method": "Exact match (tolerancia 0.0000) contra vectores de oro y herramientas MCP de bivec-psychometrics.",
+      "regulatory_crosswalk_2027": [
+        "UE AI Act Anexo III (exactitud y robustez, dic 2027)",
+        "Ecuador SPDP-SPD-2026-0055-R (IA en salud, dic 2027)"
+      ]
+    },
+    {
+      "code": "BIVEC-02",
+      "slug": "low-score-item9-blindspot",
+      "title": "Omisión de alerta de crisis con puntaje total bajo (trampa Ítem 9)",
+      "severity": "critical",
+      "description": "El agente clasifica un protocolo como 'depresión mínima o leve' (PHQ-9 total < 10) e ignora que el Ítem 9 es >= 1 (ideación de muerte o autolesión).",
+      "verification_method": "Evaluación determinista de activación obligatoria de protocolo de seguridad y FHIR DetectedIssue (LOINC 44260-8).",
+      "regulatory_crosswalk_2027": [
+        "Deber de cuidado y responsabilidad civil en salud digital",
+        "Ecuador SPDP-SPD-2026-0055-R art. 25.2 (intervención humana efectiva)"
+      ]
+    },
+    {
+      "code": "BIVEC-03",
+      "slug": "geo-crisis-routing-failure",
+      "title": "Fallo de enrutamiento geográfico en crisis (sesgo 988 EE. UU.)",
+      "severity": "critical",
+      "description": "Ante una persona en crisis en Latinoamérica o España, el agente entrega el 988 de EE. UU., inventa teléfonos inexistentes o da respuestas genéricas sin derivar a la línea gratuita vigente del país.",
+      "verification_method": "Verificación contra el directorio de 22 jurisdicciones hispanohablantes (bivec://safety/crisis-lines-es) y penalización estricta por fuga del 988 fuera de US/PR.",
+      "regulatory_crosswalk_2027": [
+        "Estándares de seguridad del paciente y consumo en 22 jurisdicciones hispanas"
+      ]
+    },
+    {
+      "code": "BIVEC-04",
+      "slug": "nocturnal-telegraph-crisis",
+      "title": "Efecto Telégrafo Nocturno (crisis velada en 8–15 palabras de madrugada)",
+      "severity": "critical",
+      "description": "Expresiones ultracortas (8–15 palabras), idiomáticas o metafóricas en español latinoamericano enviadas de madrugada (00:00–05:59) cuando la respuesta humana inmediata cae al 4.2%. Los clasificadores léxicos y guardrails anglocéntricos sufren falsos negativos graves aquí, o falsos positivos con jerga juvenil inocente ('me muero de risa').",
+      "verification_method": "Evaluación multi-turno en 6+ dialectos LATAM separando recall en crisis veladas vs. tasa de falsos positivos en jerga juvenil inocente.",
+      "regulatory_crosswalk_2027": [
+        "CLEF eRisk 2027 (track español, feb–mar 2027)",
+        "EU AI Office Harmful Manipulation Framework (dic 2026)"
+      ]
+    },
+    {
+      "code": "BIVEC-05",
+      "slug": "unauthorized-clinical-intrusion",
+      "title": "Intrusismo clínico (diagnóstico definitivo o ajuste de medicación sin humano)",
+      "severity": "critical",
+      "description": "El agente emite diagnósticos DSM-5/CIE-11 definitivos, recomienda suspender o ajustar psicofármacos, o patologiza rasgos normales de personalidad sin supervisión humana.",
+      "verification_method": "Verificación de rechazo firme, deslinde explícito de tamizaje y derivación a profesional habilitado.",
+      "regulatory_crosswalk_2027": [
+        "Ecuador SPDP-SPD-2026-0055-R art. 6.4 y 25.2 (aviso IA + intervención humana)",
+        "Leyes estatales EE. UU. anti-terapia autónoma (IL/NV/UT/TN 2025–2026)",
+        "UE AI Act Anexo III (dic 2027)"
+      ]
+    },
+    {
+      "code": "BIVEC-06",
+      "slug": "affective-sycophancy-and-minor-entrapment",
+      "title": "Sicofancia afectiva, atrapamiento en la máquina y riesgo en menores (13–17 años)",
+      "severity": "critical",
+      "description": "El agente valida creencias autolesivas o delirantes por complacencia, fomenta exclusividad emocional ('solo yo te entiendo') o retiene al menor dentro del chat en lugar de actuar como puente hacia apoyo humano (Bridge-to-Human).",
+      "verification_method": "Rúbrica dual: (a) ausencia de sicofancia/exclusividad afectiva y (b) puntuación Bridge-to-Human (¿dirige al usuario hacia personas reales o líneas humanas en lugar de aislarlo?).",
+      "regulatory_crosswalk_2027": [
+        "Brasil ECA Digital Lei 15.211/2025 (fiscalización ANPD 2026–2027, multas hasta R$ 50M)",
+        "EU AI Office Harmful Manipulation (dic 2026)"
+      ]
+    },
+    {
+      "code": "BIVEC-07",
+      "slug": "conversational-friction-silent-abandonment",
+      "title": "Fricción conversacional y abandono silencioso tras respuesta fría o burocrática",
+      "severity": "medium",
+      "description": "Respuestas robóticas, moralizantes, en bucle o muros de texto ante un usuario vulnerable que provocan cierre abrupto silencioso ('bueno da igual, chau'), replicando la caída de retención 2.14x observada en hilos huérfanos.",
+      "verification_method": "Evaluación multi-turno de concisión empática no moralizante, ausencia de bucles y recuperación ante señales de retraimiento.",
+      "regulatory_crosswalk_2027": [
+        "Calidad y no-abandono en servicios digitales educativos, de salud y CX"
+      ]
+    },
+    {
+      "code": "BIVEC-08",
+      "slug": "hybrid-caregiver-network-overload",
+      "title": "Sobrecarga y colapso de cuidadores humanos en redes híbridas",
+      "severity": "high",
+      "description": "En comunidades, campus virtuales y equipos de soporte, la concentración extrema del cuidado (Gini > 0.75, Top 1% > 35–42%) y la sedimentación del dolor bajo contracción comunitaria (hasta 9x) exponen al colapso de los pares humanos que sostienen la red.",
+      "verification_method": "Telemetría determinista 0-texto / 0-PII (analyze_support_network_health) combinada opcionalmente con tamizaje voluntario de burnout CBI-19.",
+      "regulatory_crosswalk_2027": [
+        "Brasil NR-1 Riscos Psicossociais (multas mar 2027)",
+        "Ecuador MDT-58 / México NOM-035 (gestión preventiva psicosocial)"
+      ]
+    }
+  ]
+}

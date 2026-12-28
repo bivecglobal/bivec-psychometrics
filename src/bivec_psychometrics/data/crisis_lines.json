@@ -1,55 +1,117 @@
 {
-  "disclaimer": "Ante cualquier respuesta >= 1 en el Ítem 9 del PHQ-9 (ideación de muerte o autolesión), activar valoración directa de seguridad y facilitar líneas gratuitas de atención en crisis. Este paquete es una utilidad de calificación y tamizaje; no sustituye valoración médica ni psiquiátrica de urgencia.",
+  "schema_version": "1.2.0",
+  "verified_at": "2026-12-28",
+  "disclaimer": "Ante cualquier respuesta >= 1 en el Ítem 9 del PHQ-9 (ideación de muerte o autolesión) o señal de crisis aguda, activar valoración directa de seguridad y facilitar líneas gratuitas de atención en crisis del país correspondiente. Este paquete es una utilidad determinista de calificación y referencia; no sustituye valoración médica ni psiquiátrica de urgencia.",
   "countries": [
-    {
-      "iso": "EC",
-      "country": "Ecuador",
-      "line": "171 opción 6 (MSP) · Emergencias 911"
-    },
-    {
-      "iso": "PE",
-      "country": "Perú",
-      "line": "113 opción 5 (MINSA) · WhatsApp 955 557 000"
-    },
-    {
-      "iso": "CO",
-      "country": "Colombia",
-      "line": "106 (Línea Nacional) · Línea 192 opción 4"
-    },
-    {
-      "iso": "MX",
-      "country": "México",
-      "line": "800 911 2000 (Línea de la Vida 24/7)"
-    },
-    {
-      "iso": "ES",
-      "country": "España",
-      "line": "024 (Línea de atención a la conducta suicida)"
-    },
     {
       "iso": "AR",
       "country": "Argentina",
-      "line": "135 (CABA/GBA) · 0800 345 1435 (todo el país)"
+      "line": "Línea 0800-999-0091 (MSAL 24/7) · 135 (CABA/GBA) · 0800-345-1435 · Emergencias 911"
+    },
+    {
+      "iso": "BO",
+      "country": "Bolivia",
+      "line": "Línea 800 11 3040 (Familia Segura · WhatsApp 77797667) · Emergencias 110 / 911"
     },
     {
       "iso": "CL",
       "country": "Chile",
-      "line": "*4141 (Línea de Prevención del Suicidio MINSAL)"
+      "line": "Línea *4141 (Prevención del Suicidio MINSAL, 24/7) · Emergencias 131"
     },
     {
-      "iso": "UY",
-      "country": "Uruguay",
-      "line": "0800 0767 · *0767 (ASSE 24/7)"
+      "iso": "CO",
+      "country": "Colombia",
+      "line": "Línea 106 (24/7) · Línea 192 opción 4 (MinSalud) · Emergencias 123"
     },
     {
       "iso": "CR",
       "country": "Costa Rica",
-      "line": "800-273-7869 · Emergencias 911"
+      "line": "Línea 800-273-7869 (Aquí Estoy, CPPCR) · Emergencias 911"
+    },
+    {
+      "iso": "CU",
+      "country": "Cuba",
+      "line": "Línea 103 (Línea Confidencial de Ayuda) · Urgencias Médicas SIUM 104"
+    },
+    {
+      "iso": "DO",
+      "country": "República Dominicana",
+      "line": "809-200-1400 (Cuida tu Salud Mental, MSP) · 809-636-3507 · Emergencias 911"
+    },
+    {
+      "iso": "EC",
+      "country": "Ecuador",
+      "line": "Línea 171 opción 6 (MSP) · Emergencias 911"
+    },
+    {
+      "iso": "ES",
+      "country": "España",
+      "line": "Línea 024 (Atención a la Conducta Suicida, 24/7) · Emergencias 112"
+    },
+    {
+      "iso": "GT",
+      "country": "Guatemala",
+      "line": "Línea 1582 (Te Escucha) · 1503 (Alerta Joven) · Cruz Roja 125"
+    },
+    {
+      "iso": "HN",
+      "country": "Honduras",
+      "line": "Línea 150 (Teléfono de la Esperanza, gratuita) · Emergencias 911"
+    },
+    {
+      "iso": "MX",
+      "country": "México",
+      "line": "800 911 2000 (Línea de la Vida CONASAMA, 24/7) · Emergencias 911"
+    },
+    {
+      "iso": "NI",
+      "country": "Nicaragua",
+      "line": "Urgencias médicas 128 · Policía 118 · Apoyo en línea aquiestoy.chat"
+    },
+    {
+      "iso": "PA",
+      "country": "Panamá",
+      "line": "Línea 147 (Tu Vida Importa, MIDES 24/7 · WhatsApp +507 6694-2747) · 911"
+    },
+    {
+      "iso": "PE",
+      "country": "Perú",
+      "line": "Línea 113 opción 5 (MINSA, 24/7) · WhatsApp 955 557 000"
+    },
+    {
+      "iso": "PR",
+      "country": "Puerto Rico",
+      "line": "Línea PAS (ASSMCA): 988 o 1-800-981-0023 (24/7) · Emergencias 911"
+    },
+    {
+      "iso": "PY",
+      "country": "Paraguay",
+      "line": "Línea 155 (Te Escucha, MSPBS 24/7 gratuita) · Emergencias 911"
+    },
+    {
+      "iso": "SV",
+      "country": "El Salvador",
+      "line": "Línea 131 (Teleasistencia MINSAL) · ISSS 7071-1302 · Emergencias 911"
     },
     {
       "iso": "US",
       "country": "Estados Unidos (Español)",
-      "line": "988 (Presione 2 para español · 24/7)"
+      "line": "988 (presiona 2 para español · SMS «AYUDA» al 988, 24/7) · Emergencias 911"
+    },
+    {
+      "iso": "UY",
+      "country": "Uruguay",
+      "line": "0800 0767 o *0767 desde celular (ASSE/MSP, 24/7) · Emergencias 911"
+    },
+    {
+      "iso": "VE",
+      "country": "Venezuela",
+      "line": "LAPSI (FPV): 0212-416-3116 / 0424-290-7338 · aquiestoy.chat · Emergencias 911"
+    },
+    {
+      "iso": "INT",
+      "country": "Internacional / Multi-país",
+      "line": "Servicios locales de urgencias o directorio mundial verificado findahelpline.com"
     }
   ]
 }
