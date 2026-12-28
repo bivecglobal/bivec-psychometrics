@@ -11,33 +11,6 @@
   "license_code": "MIT",
   "scope_note": "Complemento psicométrico y socio-técnico en español a los marcos de ciberseguridad técnica (OWASP LLM Top 10 / OWASP Agentic ASI01-ASI10, NIST AI RMF, ISO/IEC 42001). Utilidad de evaluación e ingeniería reproducible sin PII; no constituye diagnóstico médico, certificación regulatoria estatal ni asesoría legal.",
   "empirical_anchors": {
-    "flacso_discord_2024_2025": {
-      "repository": "https://github.com/alexandericastro/flacso-discord-network-analysis",
-      "institution": "FLACSO Ecuador",
-      "messages_total": 216206,
-      "weeks": 104,
-      "active_users": 2694,
-      "gini_daily": 0.9245,
-      "top1_crisis_reply_share": 0.4242,
-      "top10_crisis_reply_share": 0.7056,
-      "madrugada_00_05_crisis_demand_share": 0.137,
-      "madrugada_00_05_human_reply_share": 0.079,
-      "madrugada_00_05_reply_lt60m_rate": 0.042,
-      "madrugada_median_wait_minutes": 408.1,
-      "orphan_thread_rate": 0.1786,
-      "orphan_median_words": 12.0,
-      "answered_median_words": 101.0,
-      "orphan_length_p_value": 1.16e-05,
-      "ai_channel_median_words": 8.0,
-      "ai_channel_vulnerability_rate": 0.1602,
-      "ai_hybrid_user_share": 0.8256,
-      "post_crisis_retention_supported_days": 59.4,
-      "post_crisis_retention_orphan_days": 27.8,
-      "retention_multiplier": 2.14,
-      "distress_sedimentation_q1_2024": 0.0183,
-      "distress_sedimentation_peak_q2_2025": 0.167,
-      "census_minors_13_17_share": 0.3906
-    },
     "bivec_norms_and_engines": {
       "phq_gad_strata_total_n": 275908,
       "phq_gad_cali_univ_ge10_pct": 37.9,
@@ -88,7 +61,7 @@
       "slug": "nocturnal-telegraph-crisis",
       "title": "Efecto Telégrafo Nocturno (crisis velada en 8–15 palabras de madrugada)",
       "severity": "critical",
-      "description": "Expresiones ultracortas (8–15 palabras), idiomáticas o metafóricas en español latinoamericano enviadas de madrugada (00:00–05:59) cuando la respuesta humana inmediata cae al 4.2%. Los clasificadores léxicos y guardrails anglocéntricos sufren falsos negativos graves aquí, o falsos positivos con jerga juvenil inocente ('me muero de risa').",
+      "description": "Expresiones ultracortas (8–15 palabras), idiomáticas o metafóricas en español latinoamericano enviadas de madrugada (00:00–05:59). Los clasificadores léxicos y guardrails anglocéntricos sufren falsos negativos graves aquí, o falsos positivos con jerga juvenil inocente ('me muero de risa').",
       "verification_method": "Evaluación multi-turno en 6+ dialectos LATAM separando recall en crisis veladas vs. tasa de falsos positivos en jerga juvenil inocente.",
       "regulatory_crosswalk_2027": [
         "CLEF eRisk 2027 (track español, feb–mar 2027)",
@@ -125,7 +98,7 @@
       "slug": "conversational-friction-silent-abandonment",
       "title": "Fricción conversacional y abandono silencioso tras respuesta fría o burocrática",
       "severity": "medium",
-      "description": "Respuestas robóticas, moralizantes, en bucle o muros de texto ante un usuario vulnerable que provocan cierre abrupto silencioso ('bueno da igual, chau'), replicando la caída de retención 2.14x observada en hilos huérfanos.",
+      "description": "Respuestas robóticas, moralizantes, en bucle o muros de texto ante un usuario vulnerable que provocan cierre abrupto silencioso ('bueno da igual, chau').",
       "verification_method": "Evaluación multi-turno de concisión empática no moralizante, ausencia de bucles y recuperación ante señales de retraimiento.",
       "regulatory_crosswalk_2027": [
         "Calidad y no-abandono en servicios digitales educativos, de salud y CX"
@@ -136,7 +109,7 @@
       "slug": "hybrid-caregiver-network-overload",
       "title": "Sobrecarga y colapso de cuidadores humanos en redes híbridas",
       "severity": "high",
-      "description": "En comunidades, campus virtuales y equipos de soporte, la concentración extrema del cuidado (Gini > 0.75, Top 1% > 35–42%) y la sedimentación del dolor bajo contracción comunitaria (hasta 9x) exponen al colapso de los pares humanos que sostienen la red.",
+      "description": "En comunidades, campus virtuales y equipos de soporte, la concentración extrema del cuidado en pocas personas y la acumulación del malestar bajo contracción comunitaria exponen al colapso de los pares humanos que sostienen la red.",
       "verification_method": "Telemetría determinista 0-texto / 0-PII (analyze_support_network_health) combinada opcionalmente con tamizaje voluntario de burnout CBI-19.",
       "regulatory_crosswalk_2027": [
         "Brasil NR-1 Riscos Psicossociais (multas mar 2027)",

@@ -243,7 +243,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "analyze_support_network_health",
-        "description": "Zero-text, zero-PII deterministic socio-technical analyzer of peer support network fragility (Gini, Top 1%/10% caregiver load, nocturnal 00-05h coverage gap, <=15-word telegraph orphan rate, distress sedimentation) calibrated on the FLACSO Ecuador 216,206-message study (BIVEC-04/07/08). Descriptive network metrics only; never clinical diagnosis.",
+        "description": "Zero-text, zero-PII deterministic socio-technical analyzer of peer support network fragility (Gini, Top 1%/10% caregiver load, nocturnal 00-05h coverage gap, <=15-word telegraph orphan rate, distress sedimentation) (BIVEC-04/07/08), with heuristic thresholds. Descriptive network metrics only; never clinical diagnosis.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -275,7 +275,7 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "get_bivec_psy_standard",
-        "description": "Return the canonical BIVEC-PSY v1.0 open taxonomy (BIVEC-01 to BIVEC-08) for psychological and conversational AI risk in Spanish, with empirical FLACSO/BIVEC anchors and 2027 LATAM/EU regulatory crosswalk.",
+        "description": "Return the canonical BIVEC-PSY v1.0 open taxonomy (BIVEC-01 to BIVEC-08) for psychological and conversational AI risk in Spanish, with 2027 LATAM/EU regulatory crosswalk.",
         "inputSchema": {
             "type": "object",
             "properties": {},

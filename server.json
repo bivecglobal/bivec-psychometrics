@@ -2,18 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.bivecglobal/bivec-psychometrics",
   "title": "BIVEC — Psicometría Abierta en Español",
-  "description": "0-PII Spanish psychometrics, 22-country crisis routing, BIVEC-PSY v1.0 & FLACSO 0-text network health (13 local / 14+ remote MCP tools)",
+  "description": "0-PII Spanish psychometrics, 22-country crisis routing, BIVEC-PSY v1.0 & 0-text network health (13 local / 14+ remote MCP tools)",
   "websiteUrl": "https://somosbivec.com",
   "repository": {
     "url": "https://github.com/bivecglobal/bivec-psychometrics",
     "source": "github"
   },
-  "version": "1.2.0",
+  "version": "1.2.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "bivec-psychometrics",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "transport": {
         "type": "stdio"
       }

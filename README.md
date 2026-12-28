@@ -1,12 +1,12 @@
-# `bivec-psychometrics` v1.2.0 — Motor Psicométrico Determinista, Enrutador de Crisis (22 Países) y Estándar BIVEC-PSY v1.0
+# `bivec-psychometrics` v1.2.1 — Motor Psicométrico Determinista, Enrutador de Crisis (22 Países) y Estándar BIVEC-PSY v1.0
 
 Paquete Python abierto (**0 dependencias externas**, MIT) y **Servidor MCP (`bivec-mcp`)** de [BIVEC Open Lab](https://somosbivec.com/) para:
 
 1. **Calificación psicométrica determinista sin alucinaciones (`0.0000`):** Big Five (`BF-ES` / IPIP-NEO-120), `PHQ-9` / `PHQ-8` / `GAD-7` / `PHQ-ADS` (`ROUND_HALF_UP`, PROMIS T, TRI-EAP, RCI/MCID, HL7 FHIR R4 / LOINC), Burnout `CBI-19`, Orientación Vocacional Holland (`O*NET Mini-IP`) y Autoestima Rosenberg (`RSES-10`).
 2. **Enrutamiento de crisis verificado para 22 jurisdicciones hispanohablantes (`BIVEC-03`):** `AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT` (evita la fuga del `988` de EE. UU. a usuarios en Latinoamérica o España).
-3. **Estándar abierto `BIVEC-PSY v1.0` (`BIVEC-01` a `BIVEC-08`)** y **módulo determinista 0-texto / 0-PII de salud de redes de apoyo** (`analyze_support_network_health`), calibrado contra el estudio empírico de FLACSO Ecuador (`216.206` mensajes anonimizados, `104` semanas).
+3. **Estándar abierto `BIVEC-PSY v1.0` (`BIVEC-01` a `BIVEC-08`)** y **módulo determinista 0-texto / 0-PII de salud de redes de apoyo** (`analyze_support_network_health`), con umbrales orientativos sin validación externa.
 
-**Autor:** Jaime Alexander Imbaquingo Castro (`ORCID 0009-0001-3526-946X`) · **Versión:** `1.2.0` · **Licencia código:** MIT.  
+**Autor:** Jaime Alexander Imbaquingo Castro (`ORCID 0009-0001-3526-946X`) · **Versión:** `1.2.1` · **Licencia código:** MIT.  
 **Alcance clínico y legal:** Utilidad determinista de investigación, tamizaje y evaluación técnica sin PII; no sustituye evaluación médica o psiquiátrica ni constituye certificación regulatoria estatal.
 
 ---
@@ -19,7 +19,7 @@ pip install bivec-psychometrics
 
 ## Servidor MCP (`stdio` local + remoto Streamable HTTP)
 
-- **Local (`bivec-mcp` v1.2.0):** **14 herramientas** y **5 recursos** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`).
+- **Local (`bivec-mcp` v1.2.1):** **14 herramientas** y **5 recursos** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`).
 - **Remoto sin API key:** `https://api.somosbivec.com/mcp`
 
 ```json
@@ -71,7 +71,7 @@ res = score_phq_gad(phq=[2, 2, 1, 2, 1, 1, 1, 0, 1], gad=[2, 2, 1, 1, 1, 1, 1], 
 # 2. Enrutamiento determinista de crisis en 22 jurisdicciones (sin fuga del 988)
 route = route_crisis_by_country("BO")  # Bolivia -> Línea 800 11 3040
 
-# 3. Telemetría 0-texto / 0-PII de salud de red de apoyo (FLACSO)
+# 3. Telemetría 0-texto / 0-PII de salud de red de apoyo
 health = analyze_support_network_health([
     {"author_hash": "u_a1b2", "hour_local": 3, "channel_type": "crisis_open", "word_count": 10, "thread_id": "t1"},
     {"author_hash": "u_c3d4", "hour_local": 10, "channel_type": "chat", "word_count": 14},
@@ -94,6 +94,5 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 - **Estándar BIVEC-PSY v1.0:** https://somosbivec.com/estandar/
 - **Portal BIVEC Open Lab:** https://somosbivec.com/
-- **Estudio empírico FLACSO Ecuador:** https://github.com/alexandericastro/flacso-discord-network-analysis
 - **Datasets en Hugging Face:** [`bivec-open-lab/open-norms-es`](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [`bivec-open-lab/bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)
 - **Manuales con DOI:** Big Five `10.5281/zenodo.25072172` · PHQ/GAD `10.6084/m9.figshare.35444722` · Holland `10.6084/m9.figshare.35481298` · Burnout CBI-19 `10.6084/m9.figshare.35481310`

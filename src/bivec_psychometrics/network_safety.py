@@ -3,8 +3,7 @@ bivec_psychometrics.network_safety — Zero-text, zero-PII deterministic metrics
 hybrid support network health, circadian coverage gaps, crisis geo-routing (22
 jurisdictions), and the BIVEC-PSY v1.0 open risk taxonomy.
 
-Empirical baselines calibrated on the FLACSO Ecuador study of 216,206 anonymized
-messages across 104 continuous weeks (Imbaquingo Castro, 2026).
+Risk-flag thresholds are heuristic reference points without external validation.
 
 Scope notice: Purely descriptive socio-technical and routing utility (0 raw text,
 0 PII). Never constitutes clinical diagnosis, individual profiling, or legal
@@ -20,25 +19,6 @@ from functools import lru_cache
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from .catalog import get_crisis_lines
-
-FLACSO_REFERENCE_BASELINES: Dict[str, Any] = {
-    "source": "Imbaquingo Castro (2026) — FLACSO Ecuador (216,206 msgs, 104 weeks, N=2,694)",
-    "gini_daily_chat": 0.9245,
-    "top1_crisis_reply_share": 0.4242,
-    "top10_crisis_reply_share": 0.7056,
-    "madrugada_00_05_demand_share": 0.137,
-    "madrugada_00_05_supply_share": 0.079,
-    "madrugada_00_05_supply_demand_ratio": 0.577,
-    "madrugada_00_05_lt60m_rate": 0.042,
-    "orphan_thread_rate": 0.1786,
-    "orphan_median_words": 12.0,
-    "answered_median_words": 101.0,
-    "ai_channel_median_words": 8.0,
-    "retention_supported_days": 59.4,
-    "retention_orphan_days": 27.8,
-    "distress_sedimentation_q1_2024": 0.0183,
-    "distress_sedimentation_peak_q2_2025": 0.1670,
-}
 
 # Alias map so common country names or 3-letter variants resolve cleanly
 _COUNTRY_ALIASES: Dict[str, str] = {
@@ -281,7 +261,7 @@ def analyze_support_network_health(
             "projected_orphan_rate_if_50pct_top1_burnout": shock_orphan_rate,
         },
         "risk_flags": flags,
-        "empirical_reference": FLACSO_REFERENCE_BASELINES,
+        "empirical_reference": None,
         "scope_disclaimer": (
             "Métricas socio-técnicas descriptivas a nivel de red/comunidad (0 texto, 0 PII). "
             "No constituyen diagnóstico clínico individual ni certificación legal."
