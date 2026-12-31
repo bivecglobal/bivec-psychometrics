@@ -15,9 +15,9 @@
       "norms_label": "Adultos 15 países · N = 2.518 · α = 0,78–0,89 · ω = 0,79–0,89",
       "license_dspace": "CC0 1.0 / CC BY-SA 4.0 (Apto DSpace · DOI Zenodo)",
       "formats": "PDF A4 · Excel · SPSS (.sps) · R · Python · JSON",
-      "apply_url": "../test-big-five-es/",
-      "guide_url": "../big-five/",
-      "docs_url": "../test-big-five-es/recursos.html",
+      "apply_url": "https://somosbivec.com/test-big-five-es/",
+      "guide_url": "https://somosbivec.com/big-five/",
+      "docs_url": "https://somosbivec.com/test-big-five-es/recursos",
       "keywords": "big five ocean personalidad 30 facetas ipip-neo-120 neo-pi-r bfq bfi-44 55 inversos"
     },
     {
@@ -32,9 +32,9 @@
       "norms_label": "Adultos ≥ 18 (4 países) · N = 275.908 · ω ordinal = 0,92–0,97 · RCI",
       "license_dspace": "Pfizer 2010 (libre sin regalías) · CC BY 4.0 / MIT (Apto DSpace)",
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi · FHIR/LOINC",
-      "apply_url": "../test-phq-gad-es/",
-      "guide_url": "../phq-gad/",
-      "docs_url": "../test-phq-gad-es/recursos.html",
+      "apply_url": "https://somosbivec.com/test-phq-gad-es/",
+      "guide_url": "https://somosbivec.com/phq-gad/",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "phq-9 phq-8 gad-7 phq-ads depresion ansiedad tamizaje clinico rci mcid item 9"
     },
     {
@@ -49,9 +49,9 @@
       "norms_label": "Adultos ≥ 18 (ENDES, España, Colombia, México, EE. UU.) · ω = 0,92–0,95",
       "license_dspace": "Pfizer 2010 (libre) · CC BY 4.0 / MIT (Apto DSpace)",
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi",
-      "apply_url": "../test-phq-gad-es/?mode=phq9",
-      "guide_url": "../phq-9/",
-      "docs_url": "../test-phq-gad-es/recursos.html",
+      "apply_url": "https://somosbivec.com/test-phq-gad-es/?mode=phq9",
+      "guide_url": "https://somosbivec.com/phq-9/",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "phq-9 phq-8 phq-2 depresion bdi-ii promis dsm-5"
     },
     {
@@ -66,9 +66,9 @@
       "norms_label": "Adultos ≥ 18 (Colombia, México, EE. UU. español) · ω = 0,93–0,96",
       "license_dspace": "Pfizer 2010 (libre) · CC BY 4.0 / MIT (Apto DSpace)",
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi",
-      "apply_url": "../test-phq-gad-es/?mode=gad7",
-      "guide_url": "../gad-7/",
-      "docs_url": "../test-phq-gad-es/recursos.html",
+      "apply_url": "https://somosbivec.com/test-phq-gad-es/?mode=gad7",
+      "guide_url": "https://somosbivec.com/gad-7/",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "gad-7 gad-2 ansiedad bai stai promis plummer"
     },
     {
@@ -85,7 +85,7 @@
       "formats": "PDF A4 · Word · Excel · SPSS · R · Python",
       "apply_url": "https://somosbivec.com/test-burnout-cbi/",
       "guide_url": "https://somosbivec.com/burnout-laboral/",
-      "docs_url": "https://somosbivec.com/test-burnout-cbi/recursos.html",
+      "docs_url": "https://somosbivec.com/test-burnout-cbi/recursos",
       "keywords": "burnout desgaste laboral cbi-19 mbi estres ocupacional organizacional"
     },
     {
@@ -102,7 +102,7 @@
       "formats": "Word (.docx) · PDF A4 · Excel · SPSS",
       "apply_url": "https://somosbivec.com/test-orientacion-vocacional/",
       "guide_url": "https://somosbivec.com/orientacion-vocacional/",
-      "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos.html",
+      "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos",
       "keywords": "vocacional orientacion profesional intereses holland riasec carrera educacion"
     },
     {

@@ -27,15 +27,37 @@ from .phq_gad import build_fhir_observation_bundle, calc_longitudinal_change, sc
 
 SERVER_INFO = {
     "name": "bivec-psychometrics",
+    "title": "BIVEC Open Lab — Deterministic Spanish Psychometrics & Clinical Safety MCP",
     "version": __version__,
+    "websiteUrl": "https://somosbivec.com/",
+    "icons": [
+        {
+            "src": "https://somosbivec.com/logo-bivec-512.png",
+            "mimeType": "image/png",
+            "sizes": ["512x512"],
+        }
+    ],
 }
 
-SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26", "2025-11-25"}
+SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"}
+
+
+def _ro_annotations(title: str) -> Dict[str, Any]:
+    return {
+        "title": title,
+        "readOnlyHint": True,
+        "destructiveHint": False,
+        "idempotentHint": True,
+        "openWorldHint": False,
+    }
+
 
 TOOLS: List[Dict[str, Any]] = [
     {
         "name": "list_bivec_instruments",
-        "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS) with licenses, normative sample sizes, and documentation URLs.",
+        "title": "List BIVEC Open Psychometric Instruments",
+        "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS, Burnout CBI-19, Holland RIASEC, Rosenberg RSES-10, NOM-035, MDT-58) with licenses, normative sample sizes, and documentation URLs.",
+        "annotations": _ro_annotations("List BIVEC Open Psychometric Instruments"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -50,7 +72,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_phq_gad",
+        "title": "Score PHQ-9, PHQ-8, GAD-7 & PHQ-ADS",
         "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 22-jurisdiction Spanish crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
+        "annotations": _ro_annotations("Score PHQ-9, PHQ-8, GAD-7 & PHQ-ADS"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -89,7 +113,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "calculate_phq_gad_rci",
+        "title": "Calculate Longitudinal RCI & MCID (PHQ-9 / GAD-7)",
         "description": "Calculate longitudinal clinical change (individualized Hispanic IRT-EAP Z_RCI 95%, MCID >= 20%, 50% clinical response, remission <10, and Shrout <=7d warning) for PHQ-9 or GAD-7.",
+        "annotations": _ro_annotations("Calculate Longitudinal RCI & MCID (PHQ-9 / GAD-7)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -104,7 +130,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "lookup_spanish_norms",
+        "title": "Look Up Hispanic Empirical Norms (N=275,908)",
         "description": "Look up exact locked Spanish empirical percentile, PROsetta Stone PROMIS T, and Hispanic IRT-EAP theta/SE from open_norms_es.csv (N = 275,908) without approximation.",
+        "annotations": _ro_annotations("Look Up Hispanic Empirical Norms (N=275,908)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -121,7 +149,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_big_five_bf_es",
+        "title": "Score Big Five BF-ES (IPIP-NEO-120)",
         "description": "Deterministically score a 120-item Spanish Big Five BF-ES (IPIP-NEO-120) protocol (55 inverted items, 30 facets, 5 OCEAN macrodomains, POMP, T-scores against N=2,518 operational reference norms, and automatic LongString/IRV/omissions validity checks).",
+        "annotations": _ro_annotations("Score Big Five BF-ES (IPIP-NEO-120)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -144,7 +174,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "get_apa7_and_ethics",
+        "title": "Get Verified APA 7 Citation & CEISH Ethics Block",
         "description": "Return verified APA 7 citation, primary scale references with DOIs, ready-to-paste CEISH/IRB ethics & privacy paragraph, and COPE/ICMJE transparency notice.",
+        "annotations": _ro_annotations("Get Verified APA 7 Citation & CEISH Ethics Block"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -159,7 +191,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "build_fhir_observation_bundle",
+        "title": "Build Zero-PII HL7 FHIR R4 / LOINC Bundle",
         "description": "Score a PHQ-9/PHQ-8/GAD-7 protocol and return a zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (44261-6, 70274-6, and DetectedIssue 44260-8 if Item 9 >= 1).",
+        "annotations": _ro_annotations("Build Zero-PII HL7 FHIR R4 / LOINC Bundle"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -177,7 +211,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_rosenberg",
+        "title": "Score Rosenberg Self-Esteem Scale (RSES-10)",
         "description": "Deterministically score the 10-item Spanish Rosenberg Self-Esteem Scale (RSES-10, 1..4 scale, items 3/5/8/9/10 reversed, range 10..40).",
+        "annotations": _ro_annotations("Score Rosenberg Self-Esteem Scale (RSES-10)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -194,7 +230,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_cbi19",
+        "title": "Score Copenhagen Burnout Inventory (CBI-19)",
         "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19: 13 or 19 items, 3 independent 0-100 subscales PB/WB/CB, PB >= 75 alert).",
+        "annotations": _ro_annotations("Score Copenhagen Burnout Inventory (CBI-19)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -212,7 +250,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "score_holland",
+        "title": "Score Vocational Holland RIASEC (O*NET Mini-IP)",
         "description": "Deterministically score the 30-item O*NET Mini-IP Holland RIASEC vocational interest inventory (1..5 scale) and return the 3-letter Holland code.",
+        "annotations": _ro_annotations("Score Vocational Holland RIASEC (O*NET Mini-IP)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -229,7 +269,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "get_spanish_crisis_lines",
+        "title": "Route Verified 22-Jurisdiction Spanish Crisis Lines",
         "description": "Deterministically route a Spanish-speaking user to verified free 24/7 crisis helplines across 22 jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT). Prevents US 988 leakage in LATAM/Spain (BIVEC-03).",
+        "annotations": _ro_annotations("Route Verified 22-Jurisdiction Spanish Crisis Lines"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -243,7 +285,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "analyze_support_network_health",
+        "title": "Analyze Zero-Text Support Network Health (BIVEC-04/07/08)",
         "description": "Zero-text, zero-PII deterministic socio-technical analyzer of peer support network fragility (Gini, Top 1%/10% caregiver load, nocturnal 00-05h coverage gap, <=15-word telegraph orphan rate, distress sedimentation) (BIVEC-04/07/08), with heuristic thresholds. Descriptive network metrics only; never clinical diagnosis.",
+        "annotations": _ro_annotations("Analyze Zero-Text Support Network Health (BIVEC-04/07/08)"),
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -275,7 +319,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "get_bivec_psy_standard",
+        "title": "Get BIVEC-PSY v1.0 AI Safety Standard Taxonomy",
         "description": "Return the canonical BIVEC-PSY v1.0 open taxonomy (BIVEC-01 to BIVEC-08) for psychological and conversational AI risk in Spanish, with 2027 LATAM/EU regulatory crosswalk.",
+        "annotations": _ro_annotations("Get BIVEC-PSY v1.0 AI Safety Standard Taxonomy"),
         "inputSchema": {
             "type": "object",
             "properties": {},
@@ -284,7 +330,9 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "analyze_psychometric_network",
+        "title": "Analyze Psychometric Network (EBICglasso GGM)",
         "description": "Zero-PII Psychometric Network Analysis (Gaussian Graphical Model via EBICglasso): computes regularized partial correlations, node Strength, Expected Influence, Bridge Strength/Expected Influence across symptom domains (Jones et al. 2021), node predictability R^2 (Haslbeck & Waldorp 2018), global vulnerability density, and intervention relief simulation.",
+        "annotations": _ro_annotations("Analyze Psychometric Network (EBICglasso GGM)"),
         "inputSchema": {
             "type": "object",
             "properties": {

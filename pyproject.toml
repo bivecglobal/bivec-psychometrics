@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bivec-psychometrics"
-version = "1.2.1"
-description = "Deterministic Spanish psychometric scoring, Hispanic empirical norms, 22-jurisdiction crisis geo-routing, zero-text support network health, BIVEC-PSY v1.0 AI safety standard, HL7 FHIR/LOINC, and open MCP Server (0 PII, zero runtime dependencies)."
+version = "1.2.2"
+description = "Deterministic Spanish psychometric scoring, Hispanic empirical norms, 22-jurisdiction crisis geo-routing, zero-text support network health, BIVEC-PSY v1.0 AI safety standard, EBICglasso psychometric networks, HL7 FHIR/LOINC, and open MCP Server (0 PII, zero runtime dependencies)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -18,19 +18,23 @@ keywords = [
   "phq-9", "phq-8", "gad-7", "phq-ads", "big-five", "ipip-neo-120",
   "cbi-19", "burnout", "holland", "riasec", "rosenberg", "nom-035", "mdt-58",
   "mcp", "model-context-protocol", "fhir", "loinc", "promis", "rci",
-  "ai-safety", "bivec-psy", "crisis-routing", "network-analysis", "open-science"
+  "ai-safety", "bivec-psy", "crisis-routing", "network-analysis",
+  "ebicglasso", "psychometric-networks", "open-science"
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Developers",
   "Natural Language :: Spanish",
+  "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
   "Topic :: Scientific/Engineering :: Information Analysis",
 ]
@@ -38,9 +42,14 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://somosbivec.com/"
-Documentation = "https://somosbivec.com/tesis/"
+Documentation = "https://somosbivec.com/developers/"
 Repository = "https://github.com/bivecglobal/bivec-psychometrics"
+Changelog = "https://github.com/bivecglobal/bivec-psychometrics/blob/main/CHANGELOG.md"
 Issues = "https://github.com/bivecglobal/bivec-psychometrics/issues"
+"MCP Server" = "https://api.somosbivec.com/mcp"
+OpenAPI = "https://api.somosbivec.com/openapi.json"
+Datasets = "https://huggingface.co/bivec-open-lab"
+Standard = "https://somosbivec.com/estandar/"
 
 [project.scripts]
 bivec-score = "bivec_psychometrics.cli:main"

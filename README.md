@@ -1,17 +1,29 @@
-# `bivec-psychometrics` v1.2.1 — Motor Psicométrico Determinista, Enrutador de Crisis (22 Países) y Estándar BIVEC-PSY v1.0
+<!-- mcp-name: io.github.bivecglobal/bivec-psychometrics -->
+# `bivec-psychometrics` v1.2.2 — Deterministic Spanish Psychometrics, 22-Country Crisis Routing & Open MCP Server
+
+[![PyPI](https://img.shields.io/pypi/v/bivec-psychometrics?color=0F766E&style=flat-square)](https://pypi.org/project/bivec-psychometrics/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-142B47?style=flat-square)](https://github.com/bivecglobal/bivec-psychometrics/blob/main/LICENSE)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.bivecglobal%2Fbivec--psychometrics-1e3a8a?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec)
+[![Glama MCP](https://img.shields.io/badge/Glama-MCP_Directory-0F766E?style=flat-square)](https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-bivec--open--lab-FFD21E?style=flat-square&logoColor=black)](https://huggingface.co/bivec-open-lab)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0001--3526--946X-475569?style=flat-square)](https://orcid.org/0009-0001-3526-946X)
+
+**English summary:** Zero-PII, zero-dependency Python library and **Model Context Protocol (MCP) server** (`bivec-mcp`: **14 read-only local stdio tools** + **5 resources**, plus **15 remote Streamable HTTP tools** at `https://api.somosbivec.com/mcp`) by [BIVEC Open Lab](https://somosbivec.com/). Provides deterministic scoring for **PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS** (Hispanic norms $N = 275{,}908$, PROsetta PROMIS T, IRT-EAP RCI/MCID, HL7 FHIR R4 / LOINC), **Big Five IPIP-NEO-120** ($N = 2{,}518$), **Copenhagen Burnout Inventory (CBI-19)**, **Holland O*NET Mini-IP RIASEC**, **Rosenberg RSES-10**, **22-jurisdiction Spanish crisis helpline routing (`BIVEC-03`)**, **BIVEC-PSY v1.0 clinical AI safety standard**, **zero-text support network health telemetry**, and **EBICglasso psychometric network analysis**.
+
+---
 
 Paquete Python abierto (**0 dependencias externas**, MIT) y **Servidor MCP (`bivec-mcp`)** de [BIVEC Open Lab](https://somosbivec.com/) para:
 
 1. **Calificación psicométrica determinista sin alucinaciones (`0.0000`):** Big Five (`BF-ES` / IPIP-NEO-120), `PHQ-9` / `PHQ-8` / `GAD-7` / `PHQ-ADS` (`ROUND_HALF_UP`, PROMIS T, TRI-EAP, RCI/MCID, HL7 FHIR R4 / LOINC), Burnout `CBI-19`, Orientación Vocacional Holland (`O*NET Mini-IP`) y Autoestima Rosenberg (`RSES-10`).
 2. **Enrutamiento de crisis verificado para 22 jurisdicciones hispanohablantes (`BIVEC-03`):** `AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT` (evita la fuga del `988` de EE. UU. a usuarios en Latinoamérica o España).
-3. **Estándar abierto `BIVEC-PSY v1.0` (`BIVEC-01` a `BIVEC-08`)** y **módulo determinista 0-texto / 0-PII de salud de redes de apoyo** (`analyze_support_network_health`), con umbrales orientativos sin validación externa.
+3. **Estándar abierto `BIVEC-PSY v1.0` (`BIVEC-01` a `BIVEC-08`), telemetría 0-texto / 0-PII de salud de redes de apoyo** (`analyze_support_network_health`) y **psicometría de redes `EBICglasso`** (`analyze_psychometric_network`).
 
-**Autor:** Jaime Alexander Imbaquingo Castro (`ORCID 0009-0001-3526-946X`) · **Versión:** `1.2.1` · **Licencia código:** MIT.  
+**Autor:** Jaime Alexander Imbaquingo Castro ([ORCID `0009-0001-3526-946X`](https://orcid.org/0009-0001-3526-946X)) · **Versión:** `1.2.2` · **Licencia código:** MIT.  
 **Alcance clínico y legal:** Utilidad determinista de investigación, tamizaje y evaluación técnica sin PII; no sustituye evaluación médica o psiquiátrica ni constituye certificación regulatoria estatal.
 
 ---
 
-## Instalación rápida
+## Instalación rápida / Quick Install
 
 ```bash
 pip install bivec-psychometrics
@@ -19,8 +31,10 @@ pip install bivec-psychometrics
 
 ## Servidor MCP (`stdio` local + remoto Streamable HTTP)
 
-- **Local (`bivec-mcp` v1.2.1):** **14 herramientas** y **5 recursos** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`).
-- **Remoto sin API key:** `https://api.somosbivec.com/mcp`
+- **Local (`bivec-mcp` v1.2.2):** **14 herramientas** (todas con `annotations` de solo lectura: `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`) y **5 recursos** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`).
+- **Remoto sin API key (15 herramientas):** `https://api.somosbivec.com/mcp` ([Server Card SEP-2127](https://somosbivec.com/.well-known/mcp/server-card.json) · [OpenAPI 3.1](https://api.somosbivec.com/openapi.json))
+
+### Claude Desktop / Cursor / VS Code (`stdio` via `uvx`)
 
 ```json
 {
@@ -33,9 +47,21 @@ pip install bivec-psychometrics
 }
 ```
 
+### Remote Streamable HTTP (no install)
+
+```json
+{
+  "mcpServers": {
+    "bivec-psychometrics-remote": {
+      "url": "https://api.somosbivec.com/mcp"
+    }
+  }
+}
+```
+
 ### Herramientas MCP locales (`14`)
 
-| Herramienta | Función determinista (0 PII) |
+| Herramienta | Función determinista (0 PII · solo lectura) |
 |---|---|
 | `list_bivec_instruments` | Catálogo canónico de instrumentos abiertos, licencias y URLs |
 | `score_phq_gad` | PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS, Ítem 9 + líneas de crisis (22 países), PROMIS T, TRI-EAP |
@@ -92,7 +118,7 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 
 ## Ecosistema y referencias
 
-- **Estándar BIVEC-PSY v1.0:** https://somosbivec.com/estandar/
-- **Portal BIVEC Open Lab:** https://somosbivec.com/
-- **Datasets en Hugging Face:** [`bivec-open-lab/open-norms-es`](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [`bivec-open-lab/bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)
-- **Manuales con DOI:** Big Five `10.5281/zenodo.25072172` · PHQ/GAD `10.6084/m9.figshare.35444722` · Holland `10.6084/m9.figshare.35481298` · Burnout CBI-19 `10.6084/m9.figshare.35481310`
+- **Portal BIVEC Open Lab:** https://somosbivec.com/ · [Developers & API](https://somosbivec.com/developers/)
+- **Estándar BIVEC-PSY v1.0:** https://somosbivec.com/estandar/ · [English](https://somosbivec.com/en/bivec-psy/)
+- **Datasets en Hugging Face:** [`bivec-open-lab/open-norms-es`](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) · [`bivec-open-lab/bivec-psy-latam-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es) · [`bivec-open-lab/bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es) · [Space Interactivo](https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
+- **Manuales con DOI:** Big Five [`10.5281/zenodo.25072172`](https://doi.org/10.5281/zenodo.25072172) · PHQ/GAD [`10.6084/m9.figshare.35444722`](https://doi.org/10.6084/m9.figshare.35444722) · Holland [`10.6084/m9.figshare.35481298`](https://doi.org/10.6084/m9.figshare.35481298) · Burnout CBI-19 [`10.6084/m9.figshare.35481310`](https://doi.org/10.6084/m9.figshare.35481310)

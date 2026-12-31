@@ -1,0 +1,56 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "https://pypi.org/project/bivec-psychometrics/",
+  "name": "bivec-psychometrics",
+  "description": "Zero-dependency deterministic Spanish psychometric scoring engine, 22-jurisdiction crisis helpline geo-router, BIVEC-PSY v1.0 clinical AI safety taxonomy, zero-text support network health telemetry, EBICglasso psychometric network analysis, HL7 FHIR R4 / LOINC mapper, and open Model Context Protocol (MCP) server.",
+  "version": "1.2.2",
+  "dateCreated": "2026-12-20",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-31",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
+  "issueTracker": "https://github.com/bivecglobal/bivec-psychometrics/issues",
+  "url": "https://somosbivec.com/developers/",
+  "softwareHelp": "https://somosbivec.com/developers/",
+  "programmingLanguage": ["Python"],
+  "runtimePlatform": "Python >= 3.9",
+  "operatingSystem": "OS Independent",
+  "applicationCategory": "Psychometrics; Clinical AI Safety; Biostatistics; Model Context Protocol",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0001-3526-946X",
+      "givenName": "Jaime Alexander",
+      "familyName": "Imbaquingo Castro",
+      "email": "lab@somosbivec.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "BIVEC Open Lab",
+    "url": "https://somosbivec.com/"
+  },
+  "keywords": [
+    "psychometrics", "Spanish", "PHQ-9", "GAD-7", "Big Five", "IPIP-NEO-120",
+    "CBI-19", "Holland RIASEC", "Rosenberg RSES-10", "BIVEC-PSY", "AI safety",
+    "crisis routing", "EBICglasso", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "zero-PII"
+  ],
+  "referencePublication": [
+    "https://doi.org/10.5281/zenodo.25072172",
+    "https://doi.org/10.6084/m9.figshare.35444722",
+    "https://doi.org/10.6084/m9.figshare.35481298",
+    "https://doi.org/10.6084/m9.figshare.35481310"
+  ],
+  "sameAs": [
+    "https://pypi.org/project/bivec-psychometrics/",
+    "https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec",
+    "https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics",
+    "https://huggingface.co/bivec-open-lab"
+  ]
+}

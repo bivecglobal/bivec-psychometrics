@@ -95,6 +95,55 @@ class TestMcpStdioServer(unittest.TestCase):
             txt = by_id[rid]["result"]["contents"][0]["text"]
             json.loads(txt)
 
+    def test_mcp_annotations_and_registry_guards(self):
+        from pathlib import Path
+        from bivec_psychometrics import __version__
+        from bivec_psychometrics.mcp_server import TOOLS, SUPPORTED_PROTOCOLS, SERVER_INFO
+
+        self.assertIn("2025-06-18", SUPPORTED_PROTOCOLS)
+        self.assertIn("2025-11-25", SUPPORTED_PROTOCOLS)
+        self.assertEqual(SERVER_INFO["version"], __version__)
+        self.assertTrue(SERVER_INFO.get("websiteUrl", "").startswith("https://"))
+
+        self.assertEqual(len(TOOLS), 14)
+        for tool in TOOLS:
+            self.assertTrue(tool.get("title"), msg=f"Missing title on {tool['name']}")
+            ann = tool.get("annotations")
+            self.assertIsInstance(ann, dict, msg=f"Missing annotations on {tool['name']}")
+            self.assertEqual(ann.get("title"), tool["title"])
+            self.assertIs(ann.get("readOnlyHint"), True)
+            self.assertIs(ann.get("destructiveHint"), False)
+            self.assertIs(ann.get("idempotentHint"), True)
+            self.assertIs(ann.get("openWorldHint"), False)
+
+        repo_root = Path(__file__).resolve().parent.parent
+        server_json = json.loads((repo_root / "server.json").read_text(encoding="utf-8"))
+        self.assertLessEqual(
+            len(server_json["description"]),
+            100,
+            msg=f"server.json description exceeds 100 chars ({len(server_json['description'])})",
+        )
+        self.assertEqual(server_json["version"], __version__)
+        self.assertEqual(server_json["packages"][0]["version"], __version__)
+        self.assertEqual(server_json["packages"][0]["runtimeHint"], "uvx")
+
+        readme_first = (repo_root / "README.md").read_text(encoding="utf-8").splitlines()[0].strip()
+        self.assertEqual(
+            readme_first,
+            "<!-- mcp-name: io.github.bivecglobal/bivec-psychometrics -->",
+            msg="README.md line 1 must preserve MCP Registry PyPI ownership marker",
+        )
+
+        inst_data = json.loads(
+            (repo_root / "src" / "bivec_psychometrics" / "data" / "instruments.json").read_text(encoding="utf-8")
+        )
+        for item in inst_data["instruments"]:
+            for key in ("apply_url", "guide_url", "docs_url"):
+                self.assertTrue(
+                    item[key].startswith("https://somosbivec.com/"),
+                    msg=f"Relative URL in instruments.json {item['id']}.{key}: {item[key]}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

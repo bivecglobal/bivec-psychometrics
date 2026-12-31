@@ -4,7 +4,7 @@ and Model Context Protocol (MCP) server by BIVEC Open Lab (https://somosbivec.co
 """
 from __future__ import annotations
 
-__version__ = "1.2.1"
+__version__ = "1.2.2"
 
 from .bf_es import score_bf_es, score_bf_es_csv
 from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
