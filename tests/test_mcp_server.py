@@ -144,6 +144,67 @@ class TestMcpStdioServer(unittest.TestCase):
                     msg=f"Relative URL in instruments.json {item['id']}.{key}: {item[key]}",
                 )
 
+    def test_mcp_tdqs_5_of_5_schema_coverage(self):
+        from bivec_psychometrics.mcp_server import TOOLS, handle_message
+
+        def _assert_all_props_described(schema, path):
+            props = schema.get("properties")
+            if isinstance(props, dict):
+                for prop_name, prop_def in props.items():
+                    self.assertIsInstance(prop_def, dict, msg=f"{path}.{prop_name} not an object")
+                    desc = prop_def.get("description", "")
+                    self.assertTrue(
+                        isinstance(desc, str) and len(desc.strip()) >= 15,
+                        msg=f"Missing or terse description at {path}.{prop_name}: {desc!r}",
+                    )
+                    _assert_all_props_described(prop_def, f"{path}.{prop_name}")
+            items = schema.get("items")
+            if isinstance(items, dict):
+                _assert_all_props_described(items, f"{path}[]")
+
+        self.assertEqual(len(TOOLS), 14)
+        for tool in TOOLS:
+            name = tool["name"]
+            desc = tool.get("description", "")
+            self.assertIn("Behavior:", desc, msg=f"{name} missing Behavior section")
+            self.assertIn("Usage:", desc, msg=f"{name} missing Usage guidelines section")
+            self.assertIn("zero-PII", desc, msg=f"{name} missing zero-PII disclosure")
+            _assert_all_props_described(tool["inputSchema"], f"{name}.inputSchema")
+
+            out_schema = tool.get("outputSchema")
+            self.assertIsInstance(out_schema, dict, msg=f"{name} missing outputSchema")
+            self.assertEqual(out_schema.get("type"), "object")
+            self.assertTrue(out_schema.get("properties"), msg=f"{name} outputSchema has no properties")
+            _assert_all_props_described(out_schema, f"{name}.outputSchema")
+
+        # Verify structuredContent matches text JSON and satisfies required outputSchema keys
+        sample_calls = [
+            ("list_bivec_instruments", {"include_planned": False}),
+            ("score_phq_gad", {"phq": [1, 1, 1, 0, 0, 0, 0, 0, 0], "gad": [1, 1, 0, 0, 0, 0, 0]}),
+            ("calculate_phq_gad_rci", {"scale": "phq9", "t1": 16, "t2": 6, "days_between": 28}),
+            ("lookup_spanish_norms", {"scale": "phq9", "raw_score": 10}),
+            ("score_big_five_bf_es", {"responses": [3] * 120, "baremo": "general"}),
+            ("get_apa7_and_ethics", {"instrument_id": "cbi-19-es-1.0"}),
+            ("build_fhir_observation_bundle", {"phq": [1, 1, 0, 0, 0, 0, 0, 0, 0]}),
+            ("score_rosenberg", {"responses": [3] * 10}),
+            ("score_cbi19", {"responses": [2] * 19, "include_client": True}),
+            ("score_holland", {"responses": [3] * 30}),
+            ("get_spanish_crisis_lines", {"country_iso": "EC"}),
+            ("analyze_support_network_health", {"events": [{"author_hash": "u1", "hour_local": 2, "channel_type": "crisis_open", "word_count": 8, "thread_id": "t1"}]}),
+            ("get_bivec_psy_standard", {}),
+            ("analyze_psychometric_network", {"labels": ["A", "B", "C", "D"], "rows": [[i % 4, (i + 1) % 4, (i % 4) * 0.8 + (i % 3) * 0.2, (i % 5) * 0.4 + (i % 4) * 0.6] for i in range(30)]}),
+        ]
+        schema_by_name = {t["name"]: t["outputSchema"] for t in TOOLS}
+        for idx, (tname, targs) in enumerate(sample_calls, start=100):
+            resp = handle_message({"jsonrpc": "2.0", "id": idx, "method": "tools/call", "params": {"name": tname, "arguments": targs}})
+            res = resp["result"]
+            self.assertFalse(res["isError"], msg=f"{tname} returned isError: {res}")
+            self.assertIn("structuredContent", res, msg=f"{tname} missing structuredContent")
+            parsed = json.loads(res["content"][0]["text"])
+            self.assertEqual(res["structuredContent"], parsed)
+            for req_key in schema_by_name[tname].get("required", []):
+                self.assertIn(req_key, parsed, msg=f"{tname} output missing required outputSchema key {req_key}")
+
 
 if __name__ == "__main__":
     unittest.main()
