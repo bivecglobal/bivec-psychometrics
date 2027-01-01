@@ -1,117 +1,613 @@
 {
-  "schema_version": "1.2.0",
-  "verified_at": "2026-12-28",
+  "schema_version": "2.0.0",
+  "verified_at": "2027-01-01",
+  "scope": "22 países o territorios hispanohablantes y una opción internacional (INT). Los números de emergencia provienen del directorio anterior y están pendientes de una verificación propia.",
   "disclaimer": "Ante cualquier respuesta >= 1 en el Ítem 9 del PHQ-9 (ideación de muerte o autolesión) o señal de crisis aguda, activar valoración directa de seguridad y facilitar líneas gratuitas de atención en crisis del país correspondiente. Este paquete es una utilidad determinista de calificación y referencia; no sustituye valoración médica ni psiquiátrica de urgencia.",
   "countries": [
     {
       "iso": "AR",
       "country": "Argentina",
-      "line": "Línea 0800-999-0091 (MSAL 24/7) · 135 (CABA/GBA) · 0800-345-1435 · Emergencias 911"
+      "line": "Línea Nacional de Salud Mental (Ministerio de Salud): 0800-999-0091 (24 horas) · Asistencia al Suicida (CAS Buenos Aires / Nacional): 135 (CABA/GBA) · 0800-345-1435 (todo el país) (24 horas) · Emergencias: 911 / 107",
+      "emergency": {
+        "tel": "911",
+        "display": "911 / 107"
+      },
+      "lines": [
+        {
+          "name": "Línea Nacional de Salud Mental (Ministerio de Salud)",
+          "tel": "08009990091",
+          "display": "0800-999-0091",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.argentina.gob.ar/node/513585",
+          "source_type": "oficial",
+          "checked_on": "2027-01-01",
+          "status": "verificada"
+        },
+        {
+          "name": "Asistencia al Suicida (CAS Buenos Aires / Nacional)",
+          "tel": "135",
+          "display": "135 (CABA/GBA) · 0800-345-1435 (todo el país)",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.asistenciaalsuicida.org.ar/",
+          "source_type": "operador",
+          "checked_on": "2027-01-01",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "BO",
       "country": "Bolivia",
-      "line": "Línea 800 11 3040 (Familia Segura · WhatsApp 77797667) · Emergencias 110 / 911"
+      "line": "Familia Segura (UNICEF): 800 11 3040 (todos los días, 06:00 a 24:00) · Emergencias: 110 / 911",
+      "timezone": "America/La_Paz",
+      "emergency": {
+        "tel": "110",
+        "display": "110 / 911"
+      },
+      "lines": [
+        {
+          "name": "Familia Segura (UNICEF)",
+          "tel": "800113040",
+          "display": "800 11 3040",
+          "hours": {
+            "type": "limited",
+            "text": "todos los días, 06:00 a 24:00",
+            "open": [
+              {
+                "days": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "from": "06:00",
+                "to": "24:00"
+              }
+            ]
+          },
+          "source_url": "https://www.unicef.org/bolivia/comunicados-prensa/familia-segura-atendi%C3%B3-110-mil-llamadas-en-tres-a%C3%B1os-la-salud-mental-es",
+          "source_type": "operador",
+          "checked_on": "2026-12-28",
+          "status": "verificada",
+          "whatsapp": "+59177797667"
+        }
+      ]
     },
     {
       "iso": "CL",
       "country": "Chile",
-      "line": "Línea *4141 (Prevención del Suicidio MINSAL, 24/7) · Emergencias 131"
+      "line": "Prevención del Suicidio (MINSAL): *4141 (24 horas, solo desde celulares) · Emergencias: 131",
+      "emergency": {
+        "tel": "131",
+        "display": "131"
+      },
+      "lines": [
+        {
+          "name": "Prevención del Suicidio (MINSAL)",
+          "tel": "*4141",
+          "display": "*4141",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas, solo desde celulares"
+          },
+          "source_url": "https://www.minsal.cl/linea-de-atencion-4141-no-estas-solo-no-estas-sola/",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "CO",
       "country": "Colombia",
-      "line": "Línea 106 (24/7) · Línea 192 opción 4 (MinSalud) · Emergencias 123"
+      "line": "Línea nacional de salud mental (MinSalud): 106 (24 horas) · Emergencias: 123",
+      "emergency": {
+        "tel": "123",
+        "display": "123"
+      },
+      "lines": [
+        {
+          "name": "Línea nacional de salud mental (MinSalud)",
+          "tel": "106",
+          "display": "106",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/VS/PP/ET/directorio-salud-mental-prevencion-suicidio-minsalud.pdf",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "CR",
       "country": "Costa Rica",
-      "line": "Línea 800-273-7869 (Aquí Estoy, CPPCR) · Emergencias 911"
+      "line": "Aquí Estoy (Colegio de Psicología): 800-273-7869 (horario limitado; las fuentes no coinciden) · Emergencias: 911",
+      "timezone": "America/Costa_Rica",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Aquí Estoy (Colegio de Psicología)",
+          "tel": "8002737869",
+          "display": "800-273-7869",
+          "hours": {
+            "type": "unknown",
+            "text": "horario limitado; las fuentes no coinciden"
+          },
+          "source_url": "https://obs.ucr.ac.cr/wp-content/uploads/2026/08/Directorio-agosto-2026.pdf",
+          "source_type": "secundaria",
+          "checked_on": "2026-12-28",
+          "status": "conflicto",
+          "note": "UCR 2026: L-V 08:00-12:00 y 13:00-17:00. Otras fuentes: tarde y noche."
+        }
+      ]
     },
     {
       "iso": "CU",
       "country": "Cuba",
-      "line": "Línea 103 (Línea Confidencial de Ayuda) · Urgencias Médicas SIUM 104"
+      "line": "Línea Confidencial: 103 (horario actual sin confirmar) · Emergencias: 104",
+      "timezone": "America/Havana",
+      "emergency": {
+        "tel": "104",
+        "display": "104"
+      },
+      "lines": [
+        {
+          "name": "Línea Confidencial",
+          "tel": "103",
+          "display": "103",
+          "hours": {
+            "type": "unknown",
+            "text": "horario actual sin confirmar"
+          },
+          "source_url": "https://www.paho.org/es/cuba-estrategia-atencion-integral-frente-al-covid-19",
+          "source_type": "secundaria",
+          "checked_on": "2026-12-28",
+          "status": "pendiente",
+          "note": "La OPS la describió como 24 horas durante la pandemia."
+        }
+      ]
     },
     {
       "iso": "DO",
       "country": "República Dominicana",
-      "line": "809-200-1400 (Cuida tu Salud Mental, MSP) · 809-636-3507 · Emergencias 911"
+      "line": "Cuida tu Salud Mental (Ministerio de Salud): 811 (antes 809-200-1400) (horario sin confirmar) · Emergencias: 911",
+      "timezone": "America/Santo_Domingo",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Cuida tu Salud Mental (Ministerio de Salud)",
+          "tel": "811",
+          "display": "811 (antes 809-200-1400)",
+          "hours": {
+            "type": "unknown",
+            "text": "horario sin confirmar"
+          },
+          "source_url": "https://eldinero.com.do/359638/gobierno-fortalece-atencion-en-salud-mental-con-mas-unidades-y-especialistas/",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "conflicto",
+          "note": "Prensa de 2026 anuncia el 811 en reemplazo del 809-200-1400; otra fuente cita 711."
+        }
+      ]
     },
     {
       "iso": "EC",
       "country": "Ecuador",
-      "line": "Línea 171 opción 6 (MSP) · Emergencias 911"
+      "line": "Línea de salud mental (MSP): 171 opción 6 (07:00 a 20:00 según el MSP; fuera de ese horario no está confirmado) · Emergencias: 911",
+      "timezone": "America/Guayaquil",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea de salud mental (MSP)",
+          "tel": "171",
+          "display": "171 opción 6",
+          "hours": {
+            "type": "limited",
+            "text": "07:00 a 20:00 según el MSP; fuera de ese horario no está confirmado",
+            "open": [
+              {
+                "days": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                "from": "07:00",
+                "to": "20:00"
+              }
+            ]
+          },
+          "source_url": "https://www.salud.gob.ec/?p=77493",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "conflicto",
+          "note": "Nota del MSP de enero de 2023. Diario Expreso indica 24/7."
+        }
+      ]
     },
     {
       "iso": "ES",
       "country": "España",
-      "line": "Línea 024 (Atención a la Conducta Suicida, 24/7) · Emergencias 112"
+      "line": "Atención a la conducta suicida (Ministerio de Sanidad): 024 (24 horas) · Emergencias: 112",
+      "emergency": {
+        "tel": "112",
+        "display": "112"
+      },
+      "lines": [
+        {
+          "name": "Atención a la conducta suicida (Ministerio de Sanidad)",
+          "tel": "024",
+          "display": "024",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.sanidad.gob.es/linea024/home.htm",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
+    },
+    {
+      "iso": "GQ",
+      "country": "Guinea Ecuatorial",
+      "line": "Emergencias: 112 / 115",
+      "timezone": "Africa/Malabo",
+      "emergency": {
+        "tel": "112",
+        "display": "112 / 115"
+      },
+      "lines": []
     },
     {
       "iso": "GT",
       "country": "Guatemala",
-      "line": "Línea 1582 (Te Escucha) · 1503 (Alerta Joven) · Cruz Roja 125"
+      "line": "Apoyo psicológico ALMA (FUNDEGUA): 1582 (lunes a viernes, 07:00 a 19:00) · Emergencias: 110 / 122 / 123",
+      "timezone": "America/Guatemala",
+      "emergency": {
+        "tel": "122",
+        "display": "110 / 122 / 123"
+      },
+      "lines": [
+        {
+          "name": "Apoyo psicológico ALMA (FUNDEGUA)",
+          "tel": "1582",
+          "display": "1582",
+          "hours": {
+            "type": "limited",
+            "text": "lunes a viernes, 07:00 a 19:00",
+            "open": [
+              {
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "from": "07:00",
+                "to": "19:00"
+              }
+            ]
+          },
+          "source_url": "https://emisorasunidas.com/tendencias/2026/09/09/apoyo-psicologico-inmediato-en-guatemala/",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada",
+          "whatsapp": "+50230071582"
+        }
+      ]
     },
     {
       "iso": "HN",
       "country": "Honduras",
-      "line": "Línea 150 (Teléfono de la Esperanza, gratuita) · Emergencias 911"
+      "line": "Teléfono de la Esperanza: 150 (lunes a viernes, 08:00 a 20:00) · Emergencias: 911",
+      "timezone": "America/Tegucigalpa",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Teléfono de la Esperanza",
+          "tel": "150",
+          "display": "150",
+          "hours": {
+            "type": "limited",
+            "text": "lunes a viernes, 08:00 a 20:00",
+            "open": [
+              {
+                "days": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "from": "08:00",
+                "to": "20:00"
+              }
+            ]
+          },
+          "source_url": "https://www.laprensa.hn/honduras/salud-mental-suicidios-honduras-enfermedades-mentales-depresion-KVLP1327962",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "MX",
       "country": "México",
-      "line": "800 911 2000 (Línea de la Vida CONASAMA, 24/7) · Emergencias 911"
+      "line": "Línea de la Vida (CONASAMA): 800 911 2000 (24 horas) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea de la Vida (CONASAMA)",
+          "tel": "8009112000",
+          "display": "800 911 2000",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.paho.org/es/noticias/18-6-2024-celebran-25-anos-linea-vida",
+          "source_type": "organismo internacional",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "NI",
       "country": "Nicaragua",
-      "line": "Urgencias médicas 128 · Policía 118 · Apoyo en línea aquiestoy.chat"
+      "line": "Emergencias: 128 / 118",
+      "timezone": "America/Managua",
+      "emergency": {
+        "tel": "128",
+        "display": "128 / 118"
+      },
+      "lines": []
     },
     {
       "iso": "PA",
       "country": "Panamá",
-      "line": "Línea 147 (Tu Vida Importa, MIDES 24/7 · WhatsApp +507 6694-2747) · 911"
+      "line": "Tu Vida Importa (MIDES): 147 (24 horas) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Tu Vida Importa (MIDES)",
+          "tel": "147",
+          "display": "147",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.telemetro.com/nacionales/necesitas-ayuda-linea-147-del-mides-no-estas-solo-n6053730",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada",
+          "whatsapp": "+50766942747"
+        }
+      ]
     },
     {
       "iso": "PE",
       "country": "Perú",
-      "line": "Línea 113 opción 5 (MINSA, 24/7) · WhatsApp 955 557 000"
+      "line": "Salud mental (MINSA): 113 opción 5 (24 horas) · Emergencias: 106 / 911",
+      "emergency": {
+        "tel": "106",
+        "display": "106 / 911"
+      },
+      "lines": [
+        {
+          "name": "Salud mental (MINSA)",
+          "tel": "113",
+          "display": "113 opción 5",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.gob.pe/institucion/minsa/noticias/1445771-minsa-ofrece-atencion-gratuita-en-salud-mental-ante-casos-de-violencia-y-acoso-escolar",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada",
+          "whatsapp": "+51955557000"
+        }
+      ]
     },
     {
       "iso": "PR",
       "country": "Puerto Rico",
-      "line": "Línea PAS (ASSMCA): 988 o 1-800-981-0023 (24/7) · Emergencias 911"
+      "line": "Línea PAS (ASSMCA): 988 o 1-800-981-0023 (24 horas) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea PAS (ASSMCA)",
+          "tel": "988",
+          "display": "988 o 1-800-981-0023",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://docs.pr.gov/files/ASSMCA/Op%C3%BAsculos/L%C3%ADnea%20PAS/BROCHURE%20-%20988%20GRIS.pdf",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "PY",
       "country": "Paraguay",
-      "line": "Línea 155 (Te Escucha, MSPBS 24/7 gratuita) · Emergencias 911"
+      "line": "Línea de crisis (Ministerio de Salud): 155 (24 horas) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea de crisis (Ministerio de Salud)",
+          "tel": "155",
+          "display": "155",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.hoy.com.py/nacionales/2026/09/10/dia-mundial-para-prevencion-del-suicidio-cambiemos-la-narrativa-lo-que-te-pasa-importa",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "SV",
       "country": "El Salvador",
-      "line": "Línea 131 (Teleasistencia MINSAL) · ISSS 7071-1302 · Emergencias 911"
+      "line": "ISSS Te Escucha: 7071-1302 (24 horas) · Emergencias: 911 / 132",
+      "emergency": {
+        "tel": "911",
+        "display": "911 / 132"
+      },
+      "lines": [
+        {
+          "name": "ISSS Te Escucha",
+          "tel": "70711302",
+          "display": "7071-1302",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.eldiariodehoy.com/?p=34425",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "US",
       "country": "Estados Unidos (Español)",
-      "line": "988 (presiona 2 para español · SMS «AYUDA» al 988, 24/7) · Emergencias 911"
+      "line": "Línea de Prevención del Suicidio y Crisis: 988, opción 2 (24 horas; también SMS «AYUDA» al 988) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea de Prevención del Suicidio y Crisis",
+          "tel": "988",
+          "display": "988, opción 2",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas; también SMS «AYUDA» al 988"
+          },
+          "source_url": "https://988lifeline.org/get-help/",
+          "source_type": "operador",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "UY",
       "country": "Uruguay",
-      "line": "0800 0767 o *0767 desde celular (ASSE/MSP, 24/7) · Emergencias 911"
+      "line": "Línea Vida (ASSE): 0800 0767 o *0767 (24 horas) · Emergencias: 911",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "Línea Vida (ASSE)",
+          "tel": "08000767",
+          "display": "0800 0767 o *0767",
+          "hours": {
+            "type": "24_7",
+            "text": "24 horas"
+          },
+          "source_url": "https://www.gub.uy/ministerio-salud-publica/comunicacion/publicaciones/normativa-sobre-prevencion-del-suicidio",
+          "source_type": "oficial",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "VE",
       "country": "Venezuela",
-      "line": "LAPSI (FPV): 0212-416-3116 / 0424-290-7338 · aquiestoy.chat · Emergencias 911"
+      "line": "LAPSI (Federación de Psicólogos): 0212-416-3116 / 0424-290-7338 (viernes a domingo, 08:00 a 20:00) · Emergencias: 911",
+      "timezone": "America/Caracas",
+      "emergency": {
+        "tel": "911",
+        "display": "911"
+      },
+      "lines": [
+        {
+          "name": "LAPSI (Federación de Psicólogos)",
+          "tel": "02124163116",
+          "display": "0212-416-3116 / 0424-290-7338",
+          "hours": {
+            "type": "limited",
+            "text": "viernes a domingo, 08:00 a 20:00",
+            "open": [
+              {
+                "days": [
+                  5,
+                  6,
+                  0
+                ],
+                "from": "08:00",
+                "to": "20:00"
+              }
+            ]
+          },
+          "source_url": "https://eldiario.com/2024/10/10/donde-acudir-ayuda-gratuita-salud-mental/",
+          "source_type": "prensa",
+          "checked_on": "2026-12-28",
+          "status": "verificada"
+        }
+      ]
     },
     {
       "iso": "INT",
-      "country": "Internacional / Multi-país",
-      "line": "Servicios locales de urgencias o directorio mundial verificado findahelpline.com"
+      "country": "Otro país",
+      "line": "Emergencias de tu país o directorio findahelpline.com",
+      "emergency": null,
+      "lines": []
     }
   ]
 }

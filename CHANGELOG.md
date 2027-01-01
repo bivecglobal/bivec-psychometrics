@@ -2,6 +2,13 @@
 
 All notable changes to `bivec-psychometrics` are documented in this file.
 
+## [1.2.3] — 2027-01-01
+### Fixed
+- **Scientific scoring fix (`extra_scales.score_cbi19`):** Corrected the Work Burnout reverse-scored item from index `9` (`wb4`) to index `12` (`wb7`, item 13: *"enough energy for family and friends during leisure time"*) per Kristensen et al. (2005), Molinero Ruiz et al. (2013), and `CBI19_Clave_Correccion_v1.0.json`, and switched subscale rounding from banker's rounding to exact `ROUND_HALF_UP`.
+- **MCP protocol negotiation & validation (`mcp_server.py`):** Unknown future `protocolVersion` values now negotiate to the latest supported protocol (`max(SUPPORTED_PROTOCOLS)`) instead of downgrading to `2024-11-05`; non-object JSON-RPC frames and invalid `params` now return standard `-32600` / `-32602` JSON-RPC errors.
+- **22-jurisdiction crisis directory parity (`data/crisis_lines.json`, `network_safety.py`):** Synced canonical crisis helplines (including Equatorial Guinea `GQ`, Dominican Republic `811`, Guatemala `1582`, El Salvador `7071-1302`, and Argentina CAS `135 / 0800-345-1435` alongside `0800-999-0091`).
+- **JOSS & package hygiene:** Added `CONTRIBUTING.md`, `.well-known/funding-manifest-urls`, `score_phq9` convenience export, schema-compliant `codemeta.json`, aligned `paper/paper.md` claims strictly to Python-implemented modules, and bumped `requires-python` to `>=3.10`.
+
 ## [1.2.2] — 2026-12-31
 ### Added
 - Full MCP 2025 safety `annotations` (`title`, `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`) on all 14 local stdio MCP tools.

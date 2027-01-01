@@ -4,17 +4,20 @@
   "identifier": "https://pypi.org/project/bivec-psychometrics/",
   "name": "bivec-psychometrics",
   "description": "Zero-dependency deterministic Spanish psychometric scoring engine, 22-jurisdiction crisis helpline geo-router, BIVEC-PSY v1.0 clinical AI safety taxonomy, zero-text support network health telemetry, EBICglasso psychometric network analysis, HL7 FHIR R4 / LOINC mapper, and open Model Context Protocol (MCP) server.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "dateCreated": "2026-12-20",
   "datePublished": "2026-12-23",
-  "dateModified": "2026-12-31",
+  "dateModified": "2027-01-01",
   "license": "https://spdx.org/licenses/MIT",
   "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
   "issueTracker": "https://github.com/bivecglobal/bivec-psychometrics/issues",
   "url": "https://somosbivec.com/developers/",
-  "softwareHelp": "https://somosbivec.com/developers/",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "url": "https://somosbivec.com/developers/"
+  },
   "programmingLanguage": ["Python"],
-  "runtimePlatform": "Python >= 3.9",
+  "runtimePlatform": "Python >= 3.10",
   "operatingSystem": "OS Independent",
   "applicationCategory": "Psychometrics; Clinical AI Safety; Biostatistics; Model Context Protocol",
   "author": [
@@ -42,10 +45,10 @@
     "crisis routing", "EBICglasso", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "zero-PII"
   ],
   "referencePublication": [
-    "https://doi.org/10.5281/zenodo.25072172",
-    "https://doi.org/10.6084/m9.figshare.35444722",
-    "https://doi.org/10.6084/m9.figshare.35481298",
-    "https://doi.org/10.6084/m9.figshare.35481310"
+    {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.5281/zenodo.25072172", "name": "BIVEC-MT-01 v1.3.0 — Spanish Big Five BF-ES Technical Manual"},
+    {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.6084/m9.figshare.35444722", "name": "BIVEC-MT-02 v1.0 — Spanish PHQ-9/GAD-7 Technical Manual & Norms"},
+    {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.6084/m9.figshare.35481298", "name": "BIVEC-MT-03 v1.0 — Spanish Vocational Holland RIASEC Manual"},
+    {"@type": "ScholarlyArticle", "@id": "https://doi.org/10.6084/m9.figshare.35481310", "name": "BIVEC-MT-04 v1.0 — Spanish Burnout CBI-19 Manual & REGEMA"}
   ],
   "sameAs": [
     "https://pypi.org/project/bivec-psychometrics/",

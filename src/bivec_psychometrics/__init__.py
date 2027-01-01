@@ -4,7 +4,7 @@ and Model Context Protocol (MCP) server by BIVEC Open Lab (https://somosbivec.co
 """
 from __future__ import annotations
 
-__version__ = "1.2.2"
+__version__ = "1.2.3"
 
 from .bf_es import score_bf_es, score_bf_es_csv
 from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
@@ -20,6 +20,7 @@ from .norms import get_loinc_mapping, list_strata, lookup_norm
 from .phq_gad import (
     build_fhir_observation_bundle,
     calc_longitudinal_change,
+    score_phq9,
     score_phq_gad,
     score_phq_gad_csv,
 )
@@ -28,6 +29,7 @@ __all__ = [
     "__version__",
     "score_bf_es",
     "score_bf_es_csv",
+    "score_phq9",
     "score_phq_gad",
     "score_phq_gad_csv",
     "score_cbi19",

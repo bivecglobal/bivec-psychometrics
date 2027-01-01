@@ -496,10 +496,26 @@ def _read_resource(uri: str) -> Dict[str, Any]:
     }
 
 
-def handle_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+def handle_message(msg: Any) -> Optional[Dict[str, Any]]:
+    if not isinstance(msg, dict):
+        return {
+            "jsonrpc": "2.0",
+            "id": None,
+            "error": {"code": -32600, "message": "Invalid Request: JSON-RPC payload must be an object"},
+        }
     method = msg.get("method")
     req_id = msg.get("id")
-    params = msg.get("params") or {}
+    params = msg.get("params")
+    if params is None:
+        params = {}
+    elif not isinstance(params, dict):
+        if req_id is None:
+            return None
+        return {
+            "jsonrpc": "2.0",
+            "id": req_id,
+            "error": {"code": -32602, "message": "Invalid params: expected JSON object"},
+        }
 
     # JSON-RPC notifications have no id and expect no response
     if req_id is None:
@@ -507,8 +523,9 @@ def handle_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
 
     try:
         if method == "initialize":
-            client_proto = params.get("protocolVersion", "2024-11-05")
-            proto = client_proto if client_proto in SUPPORTED_PROTOCOLS else "2024-11-05"
+            latest_proto = max(SUPPORTED_PROTOCOLS)
+            client_proto = params.get("protocolVersion", latest_proto)
+            proto = client_proto if client_proto in SUPPORTED_PROTOCOLS else latest_proto
             result = {
                 "protocolVersion": proto,
                 "capabilities": {

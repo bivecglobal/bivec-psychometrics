@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bivec-psychometrics"
-version = "1.2.2"
+version = "1.2.3"
 description = "Deterministic Spanish psychometric scoring, Hispanic empirical norms, 22-jurisdiction crisis geo-routing, zero-text support network health, BIVEC-PSY v1.0 AI safety standard, EBICglasso psychometric networks, HL7 FHIR/LOINC, and open MCP Server (0 PII, zero runtime dependencies)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
   {name = "Jaime Alexander Imbaquingo Castro", email = "lab@somosbivec.com"}
 ]
@@ -29,11 +29,11 @@ classifiers = [
   "Natural Language :: Spanish",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Medical Science Apps.",
   "Topic :: Scientific/Engineering :: Information Analysis",

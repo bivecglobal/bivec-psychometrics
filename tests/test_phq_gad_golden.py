@@ -46,7 +46,8 @@ class TestPhqGadGolden(unittest.TestCase):
         self.assertTrue(res_out["validity_bitmask"] & 16)
         self.assertTrue(res_out["validity_bitmask"] & 1)
         self.assertIn("crisis_protocol", res_out)
-        self.assertEqual(len(res_out["crisis_protocol"]["countries"]), 22)
+        countries = res_out["crisis_protocol"]["countries"]
+        self.assertEqual(len([c for c in countries if c["iso"] != "INT"]), 22)
 
     def test_norms_lookup_and_strata(self):
         strata = list_strata()

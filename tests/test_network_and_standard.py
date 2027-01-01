@@ -12,11 +12,12 @@ from bivec_psychometrics import (
 
 class TestNetworkAndStandard(unittest.TestCase):
     def test_version_and_22_crisis_jurisdictions(self):
-        self.assertEqual(__version__, "1.2.2")
+        self.assertEqual(__version__, "1.2.3")
         cl = get_crisis_lines()
         isos = [c["iso"] for c in cl["countries"]]
-        self.assertEqual(len(isos), 22)
-        for required in ("AR", "BO", "CL", "CO", "EC", "ES", "MX", "PE", "PY", "VE", "US", "INT"):
+        self.assertEqual(len([x for x in isos if x != "INT"]), 22)
+        self.assertEqual(len(isos), 23)
+        for required in ("AR", "BO", "CL", "CO", "EC", "ES", "GQ", "MX", "PE", "PY", "VE", "US", "INT"):
             self.assertIn(required, isos)
 
     def test_crisis_geo_routing_never_leaks_us_988_to_latam(self):

@@ -440,3 +440,10 @@ def score_phq_gad_csv(in_path: str, out_path: str, stratum_phq: str = "CALI_UNIV
         writer.writeheader()
         writer.writerows(rows)
     return len(rows)
+
+
+def score_phq9(responses: Sequence[Optional[int]], **kwargs: Any) -> Dict[str, Any]:
+    """Convenience wrapper around score_phq_gad(phq=responses, ...) for standalone PHQ-9 scoring."""
+    return score_phq_gad(phq=responses, **kwargs)
+
+

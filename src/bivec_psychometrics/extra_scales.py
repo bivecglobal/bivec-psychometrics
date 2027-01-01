@@ -6,7 +6,12 @@ bivec_psychometrics.extra_scales — Deterministic 0-PII scorers for:
 """
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any, Dict, List, Optional, Sequence
+
+
+def _round_half_up_1(val: float) -> float:
+    return float(Decimal(str(val)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
 
 
 def score_rosenberg(responses: Sequence[int]) -> Dict[str, Any]:
@@ -47,9 +52,9 @@ def score_rosenberg(responses: Sequence[int]) -> Dict[str, Any]:
 def score_cbi19(responses: Sequence[Optional[int]], include_client: bool = True) -> Dict[str, Any]:
     """Deterministically score CBI-19 (19 items, or 13 items when include_client=False).
     Accepts either 1..5 Likert values (mapped to 0, 25, 50, 75, 100) or 0..100 values directly.
-    Item 10 (index 9, 4th item of Work Burnout) is reverse-scored per Kristensen et al. (2005).
+    Item 13 (0-based index 12, wb7: 'enough energy for family and friends during leisure time')
+    is the sole reverse-scored item per Kristensen et al. (2005) and Molinero Ruiz et al. (2013).
     """
-    expected = 19 if include_client else 13
     if len(responses) not in (13, 19):
         raise ValueError(f"CBI-19 requires 13 or 19 responses (got {len(responses)}).")
     if include_client and len(responses) < 19:
@@ -58,6 +63,8 @@ def score_cbi19(responses: Sequence[Optional[int]], include_client: bool = True)
     def to_100(v: Optional[int], rev: bool = False) -> Optional[float]:
         if v is None:
             return None
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise ValueError(f"Invalid CBI response value: {v}. Use int 1..5 or 0/25/50/75/100.")
         if v in (0, 25, 50, 75, 100):
             base = float(v)
         elif 1 <= v <= 5:
@@ -67,14 +74,14 @@ def score_cbi19(responses: Sequence[Optional[int]], include_client: bool = True)
         return 100.0 - base if rev else base
 
     pb_vals = [to_100(responses[i]) for i in range(0, 6)]
-    wb_vals = [to_100(responses[i], rev=(i == 9)) for i in range(6, 13)]
+    wb_vals = [to_100(responses[i], rev=(i == 12)) for i in range(6, 13)]
     cb_vals = [to_100(responses[i]) for i in range(13, 19)] if include_client else []
 
     def mean_sub(vals: List[Optional[float]], min_valid: int) -> Optional[float]:
         ok = [x for x in vals if x is not None]
         if len(ok) < min_valid:
             return None
-        return round(sum(ok) / len(ok), 1)
+        return _round_half_up_1(sum(ok) / len(ok))
 
     def band(score: Optional[float]) -> Optional[str]:
         if score is None:

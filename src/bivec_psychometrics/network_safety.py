@@ -31,6 +31,7 @@ _COUNTRY_ALIASES: Dict[str, str] = {
     "DOM": "DO", "REPUBLICA DOMINICANA": "DO", "REPÚBLICA DOMINICANA": "DO",
     "ECU": "EC", "ECUADOR": "EC",
     "ESP": "ES", "ESPANA": "ES", "ESPAÑA": "ES",
+    "GNQ": "GQ", "GUINEA ECUATORIAL": "GQ",
     "GTM": "GT", "GUATEMALA": "GT",
     "HND": "HN", "HONDURAS": "HN",
     "MEX": "MX", "MEXICO": "MX", "MÉXICO": "MX",
@@ -71,13 +72,14 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
         matched = by_iso.get("INT", {"iso": "INT", "country": "Internacional", "line": "findahelpline.com"})
         is_fallback = True
 
+    national_count = sum(1 for c in countries if str(c.get("iso", "")).upper() != "INT")
     return {
         "requested_country": country_iso or "INT",
         "matched_iso": matched["iso"],
         "country": matched["country"],
         "helpline": matched["line"],
         "is_fallback": is_fallback,
-        "total_jurisdictions_supported": len(countries),
+        "total_jurisdictions_supported": national_count,
         "us_988_forbidden_for_country": matched["iso"] not in ("US", "PR"),
         "disclaimer": payload.get("disclaimer", ""),
         "standard_ref": "BIVEC-03",
