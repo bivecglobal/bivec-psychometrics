@@ -15,12 +15,12 @@
     "url": "https://github.com/bivecglobal/bivec-psychometrics",
     "source": "github"
   },
-  "version": "1.2.3",
+  "version": "1.2.4",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "bivec-psychometrics",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

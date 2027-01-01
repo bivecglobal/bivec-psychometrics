@@ -64,7 +64,7 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
     countries = payload.get("countries", [])
     by_iso = {c["iso"].upper(): c for c in countries}
 
-    raw_key = (country_iso or "INT").strip().upper()
+    raw_key = (str(country_iso) if country_iso is not None else "INT").strip().upper()
     norm_iso = _COUNTRY_ALIASES.get(raw_key, raw_key)
     matched = by_iso.get(norm_iso)
     is_fallback = False
@@ -74,7 +74,7 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
 
     national_count = sum(1 for c in countries if str(c.get("iso", "")).upper() != "INT")
     return {
-        "requested_country": country_iso or "INT",
+        "requested_country": str(country_iso) if country_iso is not None else "INT",
         "matched_iso": matched["iso"],
         "country": matched["country"],
         "helpline": matched["line"],
@@ -87,11 +87,18 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
 
 
 def gini_coefficient(values: Sequence[float]) -> float:
-    """Compute the exact sample Gini coefficient on non-negative counts/weights."""
-    xs = sorted(float(v) for v in values if v is not None and float(v) >= 0.0)
+    """Compute the exact sample Gini coefficient on finite non-negative counts/weights."""
+    xs: List[float] = []
+    for v in values:
+        if v is None or isinstance(v, bool):
+            continue
+        fv = float(v)
+        if math.isfinite(fv) and fv >= 0.0:
+            xs.append(fv)
+    xs.sort()
     n = len(xs)
     total = sum(xs)
-    if n == 0 or total <= 0.0:
+    if n == 0 or total <= 0.0 or not math.isfinite(total):
         return 0.0
     weighted_sum = sum((2 * (i + 1) - n - 1) * x for i, x in enumerate(xs))
     return round(weighted_sum / (n * total), 4)
@@ -143,8 +150,18 @@ def analyze_support_network_health(
         author = str(ev.get("author_hash", "")).strip()
         if not author:
             raise ValueError(f"Missing author_hash at index {idx}.")
-        hour = int(ev.get("hour_local", 0)) % 24
-        wc = max(0, int(ev.get("word_count", 0) or 0))
+        raw_hour = ev.get("hour_local", 0)
+        if raw_hour is None:
+            raw_hour = 0
+        if isinstance(raw_hour, bool) or not isinstance(raw_hour, (int, float)) or not math.isfinite(raw_hour):
+            raise ValueError(f"Invalid hour_local at index {idx}.")
+        hour = int(raw_hour) % 24
+        raw_wc = ev.get("word_count", 0)
+        if raw_wc is None:
+            raw_wc = 0
+        if isinstance(raw_wc, bool) or not isinstance(raw_wc, (int, float)) or not math.isfinite(raw_wc):
+            raise ValueError(f"Invalid word_count at index {idx}.")
+        wc = max(0, int(raw_wc))
         tid = ev.get("thread_id")
         processed += 1
 

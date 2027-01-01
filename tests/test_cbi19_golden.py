@@ -99,7 +99,7 @@ class TestCbi19AndV123Parity(unittest.TestCase):
 
         do_r = route_crisis_by_country("DO")
         self.assertIn("811", do_r["helpline"])
-        self.assertEqual(__version__, "1.2.3")
+        self.assertEqual(__version__, "1.2.4")
 
 
 if __name__ == "__main__":

@@ -60,17 +60,21 @@ def score_cbi19(responses: Sequence[Optional[int]], include_client: bool = True)
     if include_client and len(responses) < 19:
         include_client = False
 
+    non_null = [v for v in responses if v is not None]
+    for v in non_null:
+        if isinstance(v, bool) or not isinstance(v, int):
+            raise ValueError(f"Invalid CBI response value: {v}. Use int 1..5 or 0/25/50/75/100.")
+    is_pct_scale = bool(non_null) and all(v in (0, 25, 50, 75, 100) for v in non_null)
+    is_likert_scale = bool(non_null) and all(1 <= v <= 5 for v in non_null)
+    if non_null and not (is_pct_scale or is_likert_scale):
+        raise ValueError(
+            "Mixed or invalid CBI-19 scale detected. Provide all responses consistently in 1..5 Likert OR 0/25/50/75/100."
+        )
+
     def to_100(v: Optional[int], rev: bool = False) -> Optional[float]:
         if v is None:
             return None
-        if isinstance(v, bool) or not isinstance(v, int):
-            raise ValueError(f"Invalid CBI response value: {v}. Use int 1..5 or 0/25/50/75/100.")
-        if v in (0, 25, 50, 75, 100):
-            base = float(v)
-        elif 1 <= v <= 5:
-            base = float((v - 1) * 25)
-        else:
-            raise ValueError(f"Invalid CBI response value: {v}. Use 1..5 or 0/25/50/75/100.")
+        base = float(v) if is_pct_scale else float((v - 1) * 25)
         return 100.0 - base if rev else base
 
     pb_vals = [to_100(responses[i]) for i in range(0, 6)]

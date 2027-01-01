@@ -110,27 +110,31 @@ def calc_longitudinal_change(
     sc = scale.strip().lower()
     if sc not in ("phq9", "gad7"):
         raise ValueError("scale must be 'phq9' or 'gad7'")
+    if isinstance(t1, bool) or not isinstance(t1, int) or isinstance(t2, bool) or not isinstance(t2, int):
+        raise ValueError("t1 and t2 must be strict integers (not bool or float).")
+    if isinstance(days_between, bool) or not isinstance(days_between, (int, float)) or not math.isfinite(days_between):
+        raise ValueError("days_between must be a finite number.")
     max_s = 27 if sc == "phq9" else 21
-    if not (0 <= int(t1) <= max_s and 0 <= int(t2) <= max_s):
+    if not (0 <= t1 <= max_s and 0 <= t2 <= max_s):
         raise ValueError(f"Scores for {sc} must be between 0 and {max_s}.")
     eap_map = EAP_PHQ9_PE25 if sc == "phq9" else EAP_GAD7_NHIS
-    th1, se1 = eap_map[int(t1)]
-    th2, se2 = eap_map[int(t2)]
+    th1, se1 = eap_map[t1]
+    th2, se2 = eap_map[t2]
     z_irt = round_half_up_float((th2 - th1) / math.sqrt(se1 * se1 + se2 * se2), 3)
     pct_chg = (
-        float((Decimal(100 * (int(t1) - int(t2))) / Decimal(int(t1))).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
-        if int(t1) > 0
+        float((Decimal(100 * (t1 - t2)) / Decimal(t1)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+        if t1 > 0
         else None
     )
     return {
         "scale": sc,
-        "t1": int(t1),
-        "t2": int(t2),
-        "delta_raw": int(t2) - int(t1),
+        "t1": t1,
+        "t2": t2,
+        "delta_raw": t2 - t1,
         "pct_reduction": pct_chg,
         "mcid_20pct_met": bool(pct_chg is not None and pct_chg >= 20.0),
         "response_50pct_met": bool(pct_chg is not None and pct_chg >= 50.0),
-        "remission_lt10_met": bool(int(t1) >= 10 and int(t2) < 10),
+        "remission_lt10_met": bool(t1 >= 10 and t2 < 10),
         "z_rci_irt": z_irt,
         "irt_rci95_improved": bool(z_irt <= -1.96),
         "irt_rci95_deteriorated": bool(z_irt >= 1.96),
@@ -237,7 +241,7 @@ def score_phq_gad(
 
     k_total = (len(phq) if phq is not None else 0) + (len(gad) if gad is not None else 0)
     min_sec = 25 if k_total >= 15 else (14 if k_total == 9 else 11)
-    if total_sec < min_sec or median_rt_ms < 1100 or pct_fast > 0.45:
+    if k_total > 0 and (total_sec < min_sec or median_rt_ms < 1100 or pct_fast > 0.45):
         bitmask |= 1
 
     all_vals = [x for x in (list(phq or []) + list(gad or [])) if x is not None]
@@ -255,7 +259,7 @@ def score_phq_gad(
         if cur_run > max_nz_run:
             max_nz_run = cur_run
     nz_thresh = 14 if k_total >= 15 else k_total
-    if len(all_vals) >= nz_thresh and max_nz_run >= nz_thresh:
+    if k_total > 0 and len(all_vals) >= nz_thresh and max_nz_run >= nz_thresh:
         bitmask |= 2
 
     inc = False
@@ -384,14 +388,22 @@ def build_fhir_observation_bundle(scored: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+_MISSING_TOKENS = {"", "na", "n/a", "nan", "null", "none", "-", ".", "missing", "s/d", "nr"}
+
+
 def _parse_03(val: Any) -> Optional[int]:
-    if val is None:
+    if val is None or isinstance(val, bool):
         return None
     s = str(val).strip()
-    if not s:
+    if s.lower() in _MISSING_TOKENS:
         return None
-    x = int(float(s.replace(",", ".")))
-    return x
+    try:
+        fv = float(s.replace(",", "."))
+    except ValueError:
+        return -1
+    if not math.isfinite(fv) or fv != math.floor(fv):
+        return -1
+    return int(fv)
 
 
 def score_phq_gad_csv(in_path: str, out_path: str, stratum_phq: str = "CALI_UNIV_selfreport", stratum_gad: str = "CALI_UNIV_selfreport") -> int:

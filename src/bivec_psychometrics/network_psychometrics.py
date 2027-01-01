@@ -38,12 +38,22 @@ def _ranks_mid(values: Sequence[float]) -> List[float]:
 def _pearson_corr_matrix(cols: List[List[float]]) -> List[List[float]]:
     p = len(cols)
     n = len(cols[0])
-    means = [sum(c) / n for c in cols]
-    centered = [[x - means[i] for x in cols[i]] for i in range(p)]
-    norms = [math.sqrt(sum(x * x for x in centered[i])) for i in range(p)]
-    for i, nm in enumerate(norms):
-        if nm <= 1e-12:
+    centered: List[List[float]] = []
+    norms: List[float] = []
+    for i in range(p):
+        col = cols[i]
+        m = 0.0
+        for r, x in enumerate(col, start=1):
+            m += (x - m) / r
+        max_abs = max((abs(x - m) for x in col), default=0.0)
+        if not math.isfinite(max_abs) or max_abs == 0.0 or max_abs <= 1e-15 * abs(m):
             raise ValueError(f"Variable at index {i} has zero variance across complete cases.")
+        scaled = [(x - m) / max_abs for x in col]
+        nm = math.sqrt(sum(u * u for u in scaled))
+        if not math.isfinite(nm) or nm <= 0.0:
+            raise ValueError(f"Variable at index {i} has zero variance across complete cases.")
+        centered.append(scaled)
+        norms.append(nm)
     S = [[0.0] * p for _ in range(p)]
     for i in range(p):
         S[i][i] = 1.0
@@ -146,6 +156,8 @@ def graphical_lasso(
     Solves max_{Theta > 0} log det(Theta) - tr(S Theta) - rho * ||Theta||_{1,off}.
     Returns (Theta, W) where W approx Theta^{-1}.
     """
+    if isinstance(rho, bool) or not isinstance(rho, (int, float)) or not math.isfinite(rho) or rho < 0.0:
+        raise ValueError("rho must be a finite non-negative number.")
     p = len(S)
     if rho <= 1e-12:
         Theta = _invert_symmetric_pd(S)
@@ -373,6 +385,14 @@ def analyze_psychometric_network(
         raise ValueError("corr_method must be 'spearman' or 'pearson'.")
     if estimator not in ("ebic_glasso", "partial_corr"):
         raise ValueError("estimator must be 'ebic_glasso' or 'partial_corr'.")
+    if isinstance(gamma, bool) or not isinstance(gamma, (int, float)) or not math.isfinite(gamma) or not (0.0 <= gamma <= 1.0):
+        raise ValueError("gamma must be a finite number in [0.0, 1.0].")
+    if isinstance(n_lambda, bool) or not isinstance(n_lambda, int) or n_lambda < 1 or n_lambda > 200:
+        raise ValueError("n_lambda must be an integer between 1 and 200.")
+    if isinstance(min_lambda_ratio, bool) or not isinstance(min_lambda_ratio, (int, float)) or not math.isfinite(min_lambda_ratio) or not (0.0 < min_lambda_ratio <= 1.0):
+        raise ValueError("min_lambda_ratio must be a finite number in (0.0, 1.0].")
+    if isinstance(edge_threshold, bool) or not isinstance(edge_threshold, (int, float)) or not math.isfinite(edge_threshold) or edge_threshold < 0.0:
+        raise ValueError("edge_threshold must be a finite non-negative number.")
 
     # Filter listwise complete finite numeric rows
     clean_rows: List[List[float]] = []
@@ -382,7 +402,7 @@ def analyze_psychometric_network(
         vals: List[float] = []
         ok = True
         for v in r:
-            if v is None:
+            if v is None or isinstance(v, bool):
                 ok = False
                 break
             try:

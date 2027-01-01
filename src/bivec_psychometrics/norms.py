@@ -77,8 +77,10 @@ def lookup_norm(scale: str, raw_score: int, stratum_id: Optional[str] = None) ->
         "phq_ads16": "CALI_ADULT_selfreport",
         "phq_ads15": "CALI_ADULT_selfreport",
     }
+    if isinstance(raw_score, bool) or not isinstance(raw_score, int):
+        raise ValueError("raw_score must be a strict integer (not bool or float).")
     st = stratum_id.strip() if stratum_id else default_strata[sc]
-    key = (sc, st, int(raw_score))
+    key = (sc, st, raw_score)
     if key not in lookup:
         valid_strata = [s["stratum_id"] for s in strata_by_scale[sc]]
         raise ValueError(

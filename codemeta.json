@@ -4,7 +4,7 @@
   "identifier": "https://pypi.org/project/bivec-psychometrics/",
   "name": "bivec-psychometrics",
   "description": "Zero-dependency deterministic Spanish psychometric scoring engine, 22-jurisdiction crisis helpline geo-router, BIVEC-PSY v1.0 clinical AI safety taxonomy, zero-text support network health telemetry, EBICglasso psychometric network analysis, HL7 FHIR R4 / LOINC mapper, and open Model Context Protocol (MCP) server.",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "dateCreated": "2026-12-20",
   "datePublished": "2026-12-23",
   "dateModified": "2027-01-01",

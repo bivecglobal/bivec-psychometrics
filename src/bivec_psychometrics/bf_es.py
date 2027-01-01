@@ -87,7 +87,7 @@ def _parse_item(val: Any) -> Optional[float]:
     if val is None or isinstance(val, bool):
         return None
     if isinstance(val, (int, float)):
-        if math.isnan(val):
+        if not math.isfinite(val):
             return None
         x = float(val)
     else:
@@ -98,6 +98,8 @@ def _parse_item(val: Any) -> Optional[float]:
             x = float(s.replace(",", "."))
         except ValueError:
             return None
+    if not math.isfinite(x) or x != math.floor(x):
+        return None
     return x if 1.0 <= x <= 5.0 else None
 
 
@@ -106,18 +108,22 @@ def _round_half_up(x: float) -> int:
 
 
 def _calc_longstring(raw_vals: Sequence[Optional[float]]) -> Optional[int]:
-    vals = [v for v in raw_vals if v is not None]
-    if not vals:
-        return None
-    best = cur = 1
-    for i in range(1, len(vals)):
-        if vals[i] == vals[i - 1]:
+    best = 0
+    cur = 0
+    prev: Optional[float] = None
+    for v in raw_vals:
+        if v is None:
+            cur = 0
+            prev = None
+            continue
+        if prev is not None and v == prev:
             cur += 1
-            if cur > best:
-                best = cur
         else:
             cur = 1
-    return best
+            prev = v
+        if cur > best:
+            best = cur
+    return best if best > 0 else None
 
 
 def _t_level(t_val: Optional[float]) -> Optional[str]:

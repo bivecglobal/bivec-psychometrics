@@ -411,9 +411,16 @@ RESOURCES: List[Dict[str, Any]] = [
 ]
 
 
+def _opt(args: Dict[str, Any], key: str, default: Any) -> Any:
+    val = args.get(key)
+    return default if val is None else val
+
+
 def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(args, dict):
+        raise ValueError("Tool arguments must be a JSON object.")
     if name == "list_bivec_instruments":
-        return {"instruments": list_instruments(include_planned=bool(args.get("include_planned", False)))}
+        return {"instruments": list_instruments(include_planned=bool(_opt(args, "include_planned", False)))}
     if name == "score_phq_gad":
         return score_phq_gad(
             phq=args.get("phq"),
@@ -421,26 +428,26 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             stratum_phq=args.get("stratum_phq"),
             stratum_gad=args.get("stratum_gad"),
             phq_t1=args.get("phq_t1"),
-            days_between=int(args.get("days_between", 28)),
+            days_between=int(_opt(args, "days_between", 28)),
             include_crisis_lines=True,
         )
     if name == "calculate_phq_gad_rci":
         return calc_longitudinal_change(
-            t1=int(args["t1"]),
-            t2=int(args["t2"]),
+            t1=args["t1"],
+            t2=args["t2"],
             scale=str(args["scale"]),
-            days_between=int(args.get("days_between", 28)),
+            days_between=int(_opt(args, "days_between", 28)),
         )
     if name == "lookup_spanish_norms":
         return lookup_norm(
             scale=str(args["scale"]),
-            raw_score=int(args["raw_score"]),
+            raw_score=args["raw_score"],
             stratum_id=args.get("stratum_id"),
         )
     if name == "score_big_five_bf_es":
         return score_bf_es(
             responses=args["responses"],
-            baremo=str(args.get("baremo", "general")),
+            baremo=str(_opt(args, "baremo", "general")),
         )
     if name == "get_apa7_and_ethics":
         return get_apa7_and_ethics(str(args["instrument_id"]))
@@ -450,7 +457,7 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
     if name == "score_rosenberg":
         return score_rosenberg(args["responses"])
     if name == "score_cbi19":
-        return score_cbi19(args["responses"], include_client=bool(args.get("include_client", True)))
+        return score_cbi19(args["responses"], include_client=bool(_opt(args, "include_client", True)))
     if name == "score_holland":
         return score_holland(args["responses"])
     if name == "get_spanish_crisis_lines":
@@ -458,7 +465,7 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
     if name == "analyze_support_network_health":
         return analyze_support_network_health(
             events=args["events"],
-            short_word_threshold=int(args.get("short_word_threshold", 15)),
+            short_word_threshold=int(_opt(args, "short_word_threshold", 15)),
         )
     if name == "get_bivec_psy_standard":
         return get_bivec_psy_standard()
@@ -467,9 +474,9 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             rows=args["rows"],
             labels=args["labels"],
             communities=args.get("communities"),
-            corr_method=str(args.get("corr_method", "spearman")),
-            estimator=str(args.get("estimator", "ebic_glasso")),
-            gamma=float(args.get("gamma", 0.5)),
+            corr_method=str(_opt(args, "corr_method", "spearman")),
+            estimator=str(_opt(args, "estimator", "ebic_glasso")),
+            gamma=float(_opt(args, "gamma", 0.5)),
         )
     raise ValueError(f"Unknown tool: {name}")
 
@@ -491,7 +498,7 @@ def _read_resource(uri: str) -> Dict[str, Any]:
         "contents": [{
             "uri": uri,
             "mimeType": "application/json",
-            "text": json.dumps(data, ensure_ascii=False, indent=2),
+            "text": json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False),
         }]
     }
 
@@ -525,7 +532,7 @@ def handle_message(msg: Any) -> Optional[Dict[str, Any]]:
         if method == "initialize":
             latest_proto = max(SUPPORTED_PROTOCOLS)
             client_proto = params.get("protocolVersion", latest_proto)
-            proto = client_proto if client_proto in SUPPORTED_PROTOCOLS else latest_proto
+            proto = client_proto if (isinstance(client_proto, str) and client_proto in SUPPORTED_PROTOCOLS) else latest_proto
             result = {
                 "protocolVersion": proto,
                 "capabilities": {
@@ -550,7 +557,9 @@ def handle_message(msg: Any) -> Optional[Dict[str, Any]]:
 
         if method == "tools/call":
             tname = params.get("name", "")
-            targs = params.get("arguments") or {}
+            targs = params.get("arguments")
+            if targs is None:
+                targs = {}
             try:
                 payload = _call_tool(tname, targs)
                 return {
@@ -559,7 +568,7 @@ def handle_message(msg: Any) -> Optional[Dict[str, Any]]:
                     "result": {
                         "content": [{
                             "type": "text",
-                            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+                            "text": json.dumps(payload, ensure_ascii=False, indent=2, allow_nan=False),
                         }],
                         "isError": False,
                     },
@@ -607,13 +616,13 @@ def main() -> int:
                 "id": None,
                 "error": {"code": -32700, "message": f"Parse error: {exc}"},
             }
-            sys.stdout.write(json.dumps(err, ensure_ascii=False) + "\n")
+            sys.stdout.write(json.dumps(err, ensure_ascii=False, allow_nan=False) + "\n")
             sys.stdout.flush()
             continue
 
         resp = handle_message(msg)
         if resp is not None:
-            sys.stdout.write(json.dumps(resp, ensure_ascii=False) + "\n")
+            sys.stdout.write(json.dumps(resp, ensure_ascii=False, allow_nan=False) + "\n")
             sys.stdout.flush()
     return 0
 

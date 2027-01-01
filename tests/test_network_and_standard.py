@@ -12,7 +12,7 @@ from bivec_psychometrics import (
 
 class TestNetworkAndStandard(unittest.TestCase):
     def test_version_and_22_crisis_jurisdictions(self):
-        self.assertEqual(__version__, "1.2.3")
+        self.assertEqual(__version__, "1.2.4")
         cl = get_crisis_lines()
         isos = [c["iso"] for c in cl["countries"]]
         self.assertEqual(len([x for x in isos if x != "INT"]), 22)

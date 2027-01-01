@@ -2,6 +2,15 @@
 
 All notable changes to `bivec-psychometrics` are documented in this file.
 
+## [1.2.4] - 2027-01-01
+
+### Fixed (Chaos Math & Fuzzing Hardening)
+- `network_psychometrics.py`: scaled `_pearson_corr_matrix` by `max_abs` to prevent `1e160` float64 overflow sign-flips / `NaN` leaks, and added strict finite parameter validation (`gamma`, `n_lambda`, `min_lambda_ratio`, `edge_threshold`, `rho`).
+- `extra_scales.py`: rejected mixed `0..4` vs `1..5` / `0..100` inputs in `score_cbi19` to eliminate silent score corruption.
+- `bf_es.py`: fixed `_calc_longstring` so missing (`None`) omissions reset straightlining runs instead of bridging across gaps, and rejected fractional floats in `_parse_item`.
+- `phq_gad.py` & `norms.py`: hardened CSV `_parse_03` against `NA`/`N/A`/`null` and non-integers, guarded empty `phq=None, gad=None` from false straightlining bitmask `2`, and rejected `bool`/non-int arguments in `calc_longitudinal_change` and `lookup_norm`.
+- `network_safety.py` & `mcp_server.py`: filtered non-finite values in `gini_coefficient`, safely handled `country_iso`/`hour_local`/`word_count`, handled explicit JSON `null` optional args and non-string `protocolVersion`, and enforced `allow_nan=False` across all MCP JSON-RPC responses.
+
 ## [1.2.3] — 2027-01-01
 ### Fixed
 - **Scientific scoring fix (`extra_scales.score_cbi19`):** Corrected the Work Burnout reverse-scored item from index `9` (`wb4`) to index `12` (`wb7`, item 13: *"enough energy for family and friends during leisure time"*) per Kristensen et al. (2005), Molinero Ruiz et al. (2013), and `CBI19_Clave_Correccion_v1.0.json`, and switched subscale rounding from banker's rounding to exact `ROUND_HALF_UP`.
