@@ -12,5 +12,5 @@ Zero-dependency deterministic Python SDK and local MCP stdio server for **BIVEC 
 
 ## Verification Gate
 ```bash
-python3 -m unittest discover -s tests -v
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
