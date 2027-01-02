@@ -53,7 +53,7 @@ class TestMcpStdioServer(unittest.TestCase):
         self.assertEqual(len(resps), 23)
         self.assertEqual(by_id[1]["result"]["protocolVersion"], "2025-03-26")
         self.assertEqual(len(by_id[3]["result"]["tools"]), 14)
-        self.assertEqual(len(by_id[11]["result"]["resources"]), 5)
+        self.assertEqual(len(by_id[11]["result"]["resources"]), 9)
 
         # Verify tool outputs parsed cleanly & non-error
         for tid in [4, 5, 6, 7, 8, 9, 10, 16, 17, 18, 19, 20, 21, 23]:
@@ -204,6 +204,29 @@ class TestMcpStdioServer(unittest.TestCase):
             self.assertEqual(res["structuredContent"], parsed)
             for req_key in schema_by_name[tname].get("required", []):
                 self.assertIn(req_key, parsed, msg=f"{tname} output missing required outputSchema key {req_key}")
+
+    def test_mcp_apps_ui_resources_and_cbi_alias(self):
+        from bivec_psychometrics.mcp_apps import MCP_APP_MIME, UI_APPS
+        from bivec_psychometrics.mcp_server import handle_message
+
+        # Verify all 4 MCP Apps ui:// views render clean, compact (<35 KB), zero-CDN HTML
+        self.assertEqual(len(UI_APPS), 4)
+        for idx, uri in enumerate(UI_APPS, start=200):
+            resp = handle_message({"jsonrpc": "2.0", "id": idx, "method": "resources/read", "params": {"uri": uri}})
+            item = resp["result"]["contents"][0]
+            self.assertEqual(item["uri"], uri)
+            self.assertEqual(item["mimeType"], MCP_APP_MIME)
+            html = item["text"]
+            self.assertTrue(html.startswith("<!DOCTYPE html>"))
+            self.assertLess(len(html.encode("utf-8")), 35_000, msg=f"{uri} exceeds 35 KB cap")
+            self.assertNotIn("http://", html)
+            self.assertNotIn("https://", html)
+
+        # Verify backwards-compatible remote alias score_cbi_19 matches score_cbi19 identically
+        r1 = handle_message({"jsonrpc": "2.0", "id": 301, "method": "tools/call", "params": {"name": "score_cbi19", "arguments": {"responses": [3] * 19}}})
+        r2 = handle_message({"jsonrpc": "2.0", "id": 302, "method": "tools/call", "params": {"name": "score_cbi_19", "arguments": {"responses": [3] * 19}}})
+        self.assertFalse(r2["result"]["isError"])
+        self.assertEqual(r1["result"]["structuredContent"], r2["result"]["structuredContent"])
 
 
 if __name__ == "__main__":

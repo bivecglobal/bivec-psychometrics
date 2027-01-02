@@ -17,6 +17,7 @@ from . import __version__
 from .bf_es import score_bf_es
 from .catalog import get_apa7_and_ethics, get_crisis_lines, list_instruments
 from .extra_scales import score_cbi19, score_holland, score_rosenberg
+from .mcp_apps import MCP_APP_MIME, get_ui_app_html, list_ui_resources
 from .network_psychometrics import analyze_psychometric_network
 from .network_safety import (
     analyze_support_network_health,
@@ -907,6 +908,7 @@ RESOURCES: List[Dict[str, Any]] = [
         "description": "Machine-readable taxonomy of 8 psychological and conversational AI risks in Spanish with empirical anchors and 2027 regulatory crosswalk.",
         "mimeType": "application/json",
     },
+    *list_ui_resources(),
 ]
 
 
@@ -955,7 +957,7 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         return build_fhir_observation_bundle(scored)
     if name == "score_rosenberg":
         return score_rosenberg(args["responses"])
-    if name == "score_cbi19":
+    if name in ("score_cbi19", "score_cbi_19"):
         return score_cbi19(args["responses"], include_client=bool(_opt(args, "include_client", True)))
     if name == "score_holland":
         return score_holland(args["responses"])
@@ -981,6 +983,14 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _read_resource(uri: str) -> Dict[str, Any]:
+    if uri.startswith("ui://bivec/"):
+        return {
+            "contents": [{
+                "uri": uri,
+                "mimeType": MCP_APP_MIME,
+                "text": get_ui_app_html(uri),
+            }]
+        }
     if uri == "bivec://catalog/instruments":
         data = list_instruments(include_planned=True)
     elif uri == "bivec://norms/phq-gad-strata":
