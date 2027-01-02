@@ -2,6 +2,12 @@
 
 All notable changes to `bivec-psychometrics` are documented in this file.
 
+## [1.2.5] - 2027-01-02
+### Fixed & Hardened
+- `route_crisis_by_country()` now preserves full `crisis_lines.json` v2.0.0 metadata (`lines[]` with `hours`, `status`, `source_url`, `source_type`, `checked_on`, `emergency`, `timezone`, `fallback_url`) and attaches an honest machine-readable `validation_summary` (12 verified 24/7, 4 limited-hours, 3 source-conflict, 1 pending, 2 emergency-only; `commercial_clean: true`, `volunteer_cc_by_nc_mixed: false`).
+- `analyze_support_network_health()` now declares `"validation_status": "heuristic_unvalidated"` explicitly alongside `"empirical_reference": null`.
+- `mcp_server.py`: replaced blanket "verified free 24/7" claims with exact v2.0.0 audit status, added `score_vocational_holland` and `country` parameter aliases for full parity with `https://api.somosbivec.com/mcp`.
+
 ## [1.2.4] - 2027-01-01
 
 ### Fixed (Chaos Math & Fuzzing Hardening)

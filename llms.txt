@@ -1,4 +1,4 @@
-# bivec-psychometrics · Deterministic Spanish Psychometric Engine & Open MCP Server (v1.2.4)
+# bivec-psychometrics · Deterministic Spanish Psychometric Engine & Open MCP Server (v1.2.5)
 
 > Official zero-dependency Python package (MIT) and Model Context Protocol (MCP) server by BIVEC Open Lab (`https://somosbivec.com/`). Exposes 14 deterministic read-only local stdio MCP tools (`bivec-mcp`, all with typed `outputSchema` and `structuredContent`), 5 MCP resources, and 15 remote Streamable HTTP MCP tools (`https://api.somosbivec.com/mcp`) under a strict 0-PII architecture.
 
@@ -26,8 +26,8 @@
 - `score_rosenberg`: Deterministic 10-item Spanish Rosenberg Self-Esteem Scale (RSES-10, 5 reverse items, 10–40 range).
 - `get_apa7_and_ethics`: Verified APA 7 citations, primary scale DOIs, and CEISH/IRB ethics text.
 - `build_fhir_observation_bundle`: Zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (`44261-6`, `70274-6`, `DetectedIssue` `44260-8`).
-- `get_spanish_crisis_lines`: Deterministic geo-routing to verified free 24/7 crisis helplines across 22 national Spanish-speaking jurisdictions (`AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE`) plus international fallback (`INT`), preventing non-US `988` leakage (`BIVEC-03`).
-- `analyze_support_network_health`: Zero-text, zero-PII socio-technical telemetry of peer support network fragility (caregiver Gini, nocturnal 00–05h coverage gap, short-message orphan rate, distress sedimentation; `BIVEC-04/07/08`).
+- `get_spanish_crisis_lines`: Deterministic geo-routing to source-audited Spanish crisis helplines across 22 national jurisdictions (`AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE`) plus international fallback (`INT`), exposing explicit per-line hours, verification status (12 verified 24/7, 4 limited, 3 conflict, 1 pending, 2 emergency-only), and `source_url`, preventing non-US `988` leakage (`BIVEC-03`).
+- `analyze_support_network_health`: Zero-text, zero-PII socio-technical telemetry of peer support network fragility (caregiver Gini, nocturnal 00–05h coverage gap, short-message orphan rate, distress sedimentation; `validation_status: heuristic_unvalidated`; `BIVEC-04/07/08`).
 - `get_bivec_psy_standard`: Full JSON specification of `BIVEC-PSY v1.0` (`BIVEC-01`..`BIVEC-08`).
 - `analyze_psychometric_network`: Zero-PII Psychometric Network Analysis (`EBICglasso` GGM, Strength, Expected Influence, Bridge Strength/Expected Influence, Haslbeck-Waldorp $R^2$ predictability, intervention simulation).
 

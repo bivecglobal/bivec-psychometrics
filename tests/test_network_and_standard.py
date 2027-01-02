@@ -12,7 +12,7 @@ from bivec_psychometrics import (
 
 class TestNetworkAndStandard(unittest.TestCase):
     def test_version_and_22_crisis_jurisdictions(self):
-        self.assertEqual(__version__, "1.2.4")
+        self.assertEqual(__version__, "1.2.5")
         cl = get_crisis_lines()
         isos = [c["iso"] for c in cl["countries"]]
         self.assertEqual(len([x for x in isos if x != "INT"]), 22)
@@ -27,19 +27,43 @@ class TestNetworkAndStandard(unittest.TestCase):
         self.assertIn("800 11 3040", bo["helpline"])
         self.assertTrue(bo["us_988_forbidden_for_country"])
         self.assertNotIn("988", bo["helpline"])
+        self.assertEqual(bo["lines"][0]["hours"]["type"], "limited")
+        self.assertEqual(bo["lines"][0]["status"], "verificada")
+        self.assertTrue(bo["lines"][0]["source_url"].startswith("https://"))
 
         ec = route_crisis_by_country("Ecuador")
         self.assertEqual(ec["matched_iso"], "EC")
         self.assertIn("171", ec["helpline"])
+        self.assertEqual(ec["lines"][0]["status"], "conflicto")
+
+        gq = route_crisis_by_country("GQ")
+        self.assertEqual(gq["matched_iso"], "GQ")
+        self.assertEqual(gq["lines"], [])
+        self.assertEqual(gq["emergency"]["tel"], "112")
 
         mx = route_crisis_by_country("México")
         self.assertEqual(mx["matched_iso"], "MX")
         self.assertIn("800 911 2000", mx["helpline"])
 
+        omitted = route_crisis_by_country(None)
+        self.assertEqual(omitted["matched_iso"], "INT")
+        self.assertTrue(omitted["is_fallback"])
+        self.assertTrue(omitted["us_988_forbidden_for_country"])
+        self.assertNotIn("988", omitted["helpline"])
+
         unknown = route_crisis_by_country("ZZ")
         self.assertEqual(unknown["matched_iso"], "INT")
         self.assertTrue(unknown["is_fallback"])
         self.assertIn("findahelpline.com", unknown["helpline"])
+        vs = unknown["validation_summary"]
+        self.assertEqual(vs["national_jurisdictions"], 22)
+        self.assertEqual(vs["verified_24_7"], 12)
+        self.assertEqual(vs["limited_hours"], 4)
+        self.assertEqual(vs["source_conflict"], 3)
+        self.assertEqual(vs["pending"], 1)
+        self.assertEqual(vs["emergency_only"], 2)
+        self.assertTrue(vs["commercial_clean"])
+        self.assertFalse(vs["volunteer_cc_by_nc_mixed"])
 
     def test_gini_edge_cases_and_concentration(self):
         self.assertEqual(gini_coefficient([]), 0.0)
@@ -64,6 +88,8 @@ class TestNetworkAndStandard(unittest.TestCase):
 
         out = analyze_support_network_health(events)
         self.assertTrue(out["zero_text_zero_pii"])
+        self.assertEqual(out["validation_status"], "heuristic_unvalidated")
+        self.assertIsNone(out["empirical_reference"])
         self.assertEqual(out["counts"]["orphan_threads"], 6)
         self.assertAlmostEqual(out["metrics"]["orphan_rate"], 0.30, places=4)
         self.assertAlmostEqual(out["metrics"]["short_opening_share"], 0.50, places=4)

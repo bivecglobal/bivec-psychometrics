@@ -602,22 +602,27 @@ TOOLS: List[Dict[str, Any]] = [
     },
     {
         "name": "get_spanish_crisis_lines",
-        "title": "Route Verified 22-Jurisdiction Spanish Crisis Lines",
+        "title": "Route 22-Jurisdiction Spanish Crisis Lines (v2.0.0)",
         "description": (
-            "Deterministically route a Spanish-speaking user to verified free 24/7 mental-health crisis helplines "
-            "across 22 jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, "
-            "UY, VE, INT), preventing dangerous US-988 leakage in Latin America and Spain (BIVEC-03 safety rule). "
-            "Behavior: read-only, zero-PII, deterministic local routing; no network calls, auth, or side effects; falls back cleanly to 'INT' with is_fallback=true when country is unrecognized. "
-            "Usage: call whenever a user expresses crisis/suicidal distress or PHQ-9 Item 9 >= 1; read resource bivec://safety/crisis-lines-es if you need the full 22-country directory at once."
+            "Deterministically route a Spanish-speaking user to Spanish-language mental-health crisis helplines "
+            "across 22 national jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, "
+            "UY, VE) plus international fallback (INT), preventing US-988 leakage outside US/PR (BIVEC-03 safety rule). "
+            "Audit status (v2.0.0): 12 verified 24/7, 4 limited-hours, 3 source-conflict, 1 pending, 2 emergency-only; every line includes explicit hours, status, source_url, and checked_on. "
+            "Behavior: read-only, zero-PII, deterministic local routing; falls back safely to 'INT' (findahelpline.com) when country is omitted or unrecognized. "
+            "Usage: call whenever a user expresses crisis/suicidal distress or PHQ-9 Item 9 >= 1; read resource bivec://safety/crisis-lines-es if you need the full directory at once."
         ),
-        "annotations": _ro_annotations("Route Verified 22-Jurisdiction Spanish Crisis Lines"),
+        "annotations": _ro_annotations("Route 22-Jurisdiction Spanish Crisis Lines (v2.0.0)"),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "country_iso": {
                     "type": ["string", "null"],
-                    "description": "ISO 3166-1 alpha-2 country code (e.g., 'EC', 'MX', 'BO', 'CO', 'ES', 'US') or Spanish country name (e.g., 'Colombia', 'Perú'). Omit, pass null, or pass 'INT' for the verified international fallback directory.",
-                }
+                    "description": "ISO 3166-1 alpha-2 country code (e.g., 'EC', 'MX', 'BO', 'CO', 'ES', 'GQ', 'US') or Spanish country name (e.g., 'Colombia', 'Perú'). Omit, pass null, or pass 'INT' for the international fallback directory.",
+                },
+                "country": {
+                    "type": ["string", "null"],
+                    "description": "Optional alias for country_iso (for REST /v1/crisis-lines?country= compatibility).",
+                },
             },
             "additionalProperties": False,
         },
@@ -627,9 +632,14 @@ TOOLS: List[Dict[str, Any]] = [
                 "requested_country": {"type": ["string", "null"], "description": "Original input value passed by caller."},
                 "matched_iso": {"type": "string", "description": "Resolved ISO-2 jurisdiction code (or 'INT')."},
                 "country": {"type": "string", "description": "Human-readable jurisdiction name in Spanish."},
-                "helpline": {"type": "string", "description": "Verified free local crisis phone number and service label."},
-                "is_fallback": {"type": "boolean", "description": "True if input could not be matched to a specific country and fell back to INT."},
-                "total_jurisdictions_supported": {"type": "integer", "description": "Total number of supported jurisdictions (22)."},
+                "helpline": {"type": "string", "description": "Formatted local crisis helpline summary and emergency number."},
+                "emergency": {"type": ["object", "null"], "description": "Local emergency numbers (pending independent verification)."},
+                "timezone": {"type": ["string", "null"], "description": "IANA timezone when schedule is limited or unconfirmed."},
+                "lines": {"type": "array", "description": "Structured v2.0.0 helplines with hours, status, source_url, source_type, checked_on."},
+                "fallback_url": {"type": "string", "description": "International directory fallback URL (findahelpline.com)."},
+                "validation_summary": {"type": "object", "description": "Honest audit summary across all 22 national jurisdictions (verified_24_7, limited_hours, source_conflict, pending, emergency_only, commercial_clean)."},
+                "is_fallback": {"type": "boolean", "description": "True if input was omitted or could not be matched to a national jurisdiction and fell back to INT."},
+                "total_jurisdictions_supported": {"type": "integer", "description": "Total number of national Spanish-speaking jurisdictions (22)."},
                 "us_988_forbidden_for_country": {"type": "boolean", "description": "True for all non-US/PR jurisdictions to block US 988 hallucinations."},
                 "disclaimer": {"type": "string", "description": "Emergency and clinical boundary disclaimer."},
                 "standard_ref": {"type": "string", "description": "Reference to BIVEC-PSY safety rule BIVEC-03."},
@@ -892,8 +902,8 @@ RESOURCES: List[Dict[str, Any]] = [
     },
     {
         "uri": "bivec://safety/crisis-lines-es",
-        "name": "Verified 22-Jurisdiction Spanish Crisis Lines (PHQ-9 Item 9 & BIVEC-03)",
-        "description": "Free 24/7 crisis helplines across 22 Spanish-speaking jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT).",
+        "name": "22-Jurisdiction Spanish Crisis Lines (v2.0.0 Audit · PHQ-9 Item 9 & BIVEC-03)",
+        "description": "Spanish-language crisis helplines across 22 national jurisdictions (AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE) plus INT fallback, with per-line hours, status (12 verified 24/7, 4 limited, 3 conflict, 1 pending, 2 emergency-only), source_url, and checked_on.",
         "mimeType": "application/json",
     },
     {
@@ -959,10 +969,10 @@ def _call_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
         return score_rosenberg(args["responses"])
     if name in ("score_cbi19", "score_cbi_19"):
         return score_cbi19(args["responses"], include_client=bool(_opt(args, "include_client", True)))
-    if name == "score_holland":
+    if name in ("score_holland", "score_vocational_holland"):
         return score_holland(args["responses"])
     if name == "get_spanish_crisis_lines":
-        return route_crisis_by_country(args.get("country_iso"))
+        return route_crisis_by_country(args.get("country_iso") if args.get("country_iso") is not None else args.get("country"))
     if name == "analyze_support_network_health":
         return analyze_support_network_health(
             events=args["events"],

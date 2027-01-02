@@ -55,9 +55,47 @@ def get_bivec_psy_standard() -> Dict[str, Any]:
     return json.loads(data_file.read_text(encoding="utf-8"))
 
 
+def _compute_crisis_validation_summary(countries: List[Dict[str, Any]]) -> Dict[str, Any]:
+    verified_24_7 = 0
+    limited_hours = 0
+    source_conflict = 0
+    pending = 0
+    emergency_only = 0
+    for c in countries:
+        if str(c.get("iso", "")).upper() == "INT":
+            continue
+        lines = c.get("lines") or []
+        if not lines:
+            emergency_only += 1
+            continue
+        statuses = {str(l.get("status", "")).lower() for l in lines}
+        hour_types = {str((l.get("hours") or {}).get("type", "")).lower() for l in lines}
+        if "conflicto" in statuses:
+            source_conflict += 1
+        elif "pendiente" in statuses:
+            pending += 1
+        elif "24_7" in hour_types:
+            verified_24_7 += 1
+        else:
+            limited_hours += 1
+    return {
+        "status": "editorial_source_audit_2027_01",
+        "national_jurisdictions": verified_24_7 + limited_hours + source_conflict + pending + emergency_only,
+        "verified_24_7": verified_24_7,
+        "limited_hours": limited_hours,
+        "source_conflict": source_conflict,
+        "pending": pending,
+        "emergency_only": emergency_only,
+        "resident_corroborated": 0,
+        "commercial_clean": True,
+        "volunteer_cc_by_nc_mixed": False,
+    }
+
+
 def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]:
     """
-    Deterministic geo-routing for Spanish crisis helplines across all 22 jurisdictions.
+    Deterministic geo-routing for Spanish crisis helplines across 22 national jurisdictions + INT.
+    Preserves v2.0.0 per-line hours, status, source_url, and honest validation_summary.
     Never returns US 988 for non-US/PR countries; falls back safely to INT (findahelpline.com).
     """
     payload = get_crisis_lines()
@@ -69,7 +107,12 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
     matched = by_iso.get(norm_iso)
     is_fallback = False
     if matched is None:
-        matched = by_iso.get("INT", {"iso": "INT", "country": "Internacional", "line": "findahelpline.com"})
+        matched = by_iso.get(
+            "INT",
+            {"iso": "INT", "country": "Otro país", "line": "Emergencias de tu país o directorio findahelpline.com", "emergency": None, "lines": []},
+        )
+        is_fallback = True
+    elif matched["iso"] == "INT" and (country_iso is None or raw_key in ("", "INT", "INTL", "INTERNACIONAL")):
         is_fallback = True
 
     national_count = sum(1 for c in countries if str(c.get("iso", "")).upper() != "INT")
@@ -78,9 +121,16 @@ def route_crisis_by_country(country_iso: Optional[str] = None) -> Dict[str, Any]
         "matched_iso": matched["iso"],
         "country": matched["country"],
         "helpline": matched["line"],
+        "emergency": matched.get("emergency"),
+        "timezone": matched.get("timezone"),
+        "lines": matched.get("lines", []),
+        "fallback_url": payload.get("fallback_url", "https://findahelpline.com/"),
+        "schema_version": payload.get("schema_version", "2.0.0"),
+        "verified_at": payload.get("verified_at") or payload.get("updated_on"),
         "is_fallback": is_fallback,
         "total_jurisdictions_supported": national_count,
         "us_988_forbidden_for_country": matched["iso"] not in ("US", "PR"),
+        "validation_summary": _compute_crisis_validation_summary(countries),
         "disclaimer": payload.get("disclaimer", ""),
         "standard_ref": "BIVEC-03",
     }
@@ -280,6 +330,7 @@ def analyze_support_network_health(
             "projected_orphan_rate_if_50pct_top1_burnout": shock_orphan_rate,
         },
         "risk_flags": flags,
+        "validation_status": "heuristic_unvalidated",
         "empirical_reference": None,
         "scope_disclaimer": (
             "Métricas socio-técnicas descriptivas a nivel de red/comunidad (0 texto, 0 PII). "

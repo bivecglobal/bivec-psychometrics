@@ -1,5 +1,5 @@
 <!-- mcp-name: io.github.bivecglobal/bivec-psychometrics -->
-# `bivec-psychometrics` v1.2.4 — Deterministic Spanish Psychometrics, 22-Country Crisis Routing & Open MCP Server
+# `bivec-psychometrics` v1.2.5 — Deterministic Spanish Psychometrics, 22-Country Crisis Routing & Open MCP Server
 
 [![PyPI](https://img.shields.io/pypi/v/bivec-psychometrics?color=0F766E&style=flat-square)](https://pypi.org/project/bivec-psychometrics/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-142B47?style=flat-square)](https://github.com/bivecglobal/bivec-psychometrics/blob/main/LICENSE)
@@ -8,7 +8,7 @@
 [![Hugging Face](https://img.shields.io/badge/Hugging_Face-bivec--open--lab-FFD21E?style=flat-square&logoColor=black)](https://huggingface.co/bivec-open-lab)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0001--3526--946X-475569?style=flat-square)](https://orcid.org/0009-0001-3526-946X)
 
-**English summary:** Zero-PII, zero-dependency Python library and **Model Context Protocol (MCP) server** (`bivec-mcp` v1.2.4: **14 read-only local stdio tools** with typed `outputSchema` & `structuredContent` + **5 resources**, plus **15 remote Streamable HTTP tools** at `https://api.somosbivec.com/mcp`) by [BIVEC Open Lab](https://somosbivec.com/). Provides deterministic scoring for **PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS** (Hispanic norms $N = 275{,}908$, PROsetta PROMIS T, IRT-EAP RCI/MCID, HL7 FHIR R4 / LOINC), **Big Five IPIP-NEO-120** ($N = 2{,}518$), **Copenhagen Burnout Inventory (CBI-19)**, **Holland O*NET Mini-IP RIASEC**, **Rosenberg RSES-10**, **22-jurisdiction Spanish crisis helpline routing (`BIVEC-03`)**, **BIVEC-PSY v1.0 clinical AI safety standard**, **zero-text support network health telemetry**, and **EBICglasso psychometric network analysis**.
+**English summary:** Zero-PII, zero-dependency Python library and **Model Context Protocol (MCP) server** (`bivec-mcp` v1.2.5: **14 read-only local stdio tools** with typed `outputSchema` & `structuredContent` + **5 resources**, plus **15 remote Streamable HTTP tools** at `https://api.somosbivec.com/mcp`) by [BIVEC Open Lab](https://somosbivec.com/). Provides deterministic scoring for **PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS** (Hispanic norms $N = 275{,}908$, PROsetta PROMIS T, IRT-EAP RCI/MCID, HL7 FHIR R4 / LOINC), **Big Five IPIP-NEO-120** ($N = 2{,}518$), **Copenhagen Burnout Inventory (CBI-19)**, **Holland O*NET Mini-IP RIASEC**, **Rosenberg RSES-10**, **22-jurisdiction Spanish crisis helpline routing (`BIVEC-03`)**, **BIVEC-PSY v1.0 clinical AI safety standard**, **zero-text support network health telemetry**, and **EBICglasso psychometric network analysis**.
 
 ---
 
@@ -18,7 +18,7 @@ Paquete Python abierto (**0 dependencias externas**, MIT) y **Servidor MCP (`biv
 2. **Enrutamiento de crisis verificado para 22 jurisdicciones hispanohablantes (`BIVEC-03`):** `AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE` + respaldo `INT` (evita la fuga del `988` de EE. UU. a usuarios en Latinoamérica, España o Guinea Ecuatorial).
 3. **Estándar abierto `BIVEC-PSY v1.0` (`BIVEC-01` a `BIVEC-08`), telemetría 0-texto / 0-PII de salud de redes de apoyo** (`analyze_support_network_health`) y **psicometría de redes `EBICglasso`** (`analyze_psychometric_network`).
 
-**Autor:** Jaime Alexander Imbaquingo Castro ([ORCID `0009-0001-3526-946X`](https://orcid.org/0009-0001-3526-946X)) · **Versión:** `1.2.4` · **Licencia código:** MIT.  
+**Autor:** Jaime Alexander Imbaquingo Castro ([ORCID `0009-0001-3526-946X`](https://orcid.org/0009-0001-3526-946X)) · **Versión:** `1.2.5` · **Licencia código:** MIT.  
 **Alcance clínico y legal:** Utilidad determinista de investigación, tamizaje y evaluación técnica sin PII; no sustituye evaluación médica o psiquiátrica ni constituye certificación regulatoria estatal.
 
 ---
@@ -34,7 +34,7 @@ pip install bivec-psychometrics
 [![Glama MCP](https://img.shields.io/badge/Glama-MCP_Directory-0F766E?style=flat-square)](https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.bivecglobal%2Fbivec--psychometrics-1e3a8a?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec)
 
-- **Local stdio server (`bivec-mcp` v1.2.4):** **14 read-only tools** + **5 MCP resources** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`). Negotiates MCP `2024-11-05`, `2025-03-26`, `2025-06-18`, and `2025-11-25`.
+- **Local stdio server (`bivec-mcp` v1.2.5):** **14 read-only tools** + **5 MCP resources** (`bivec://catalog/instruments`, `bivec://norms/phq-gad-strata`, `bivec://safety/crisis-lines-es`, `bivec://standards/loinc-fhir`, `bivec://standards/bivec-psy-v1`). Negotiates MCP `2024-11-05`, `2025-03-26`, `2025-06-18`, and `2025-11-25`.
 - **Full TDQS Schema & Contract Coverage (`14/14` tools):** Every local tool ships with MCP 2025 safety `annotations` (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: false`), explicit `Behavior:` / `Usage:` / `zero-PII` guidance, 100% documented `inputSchema` properties, **typed JSON Schema `outputSchema`**, and machine-validated **`structuredContent`** on every `tools/call` response (`allow_nan=False`).
 - **Remote Streamable HTTP (no install, no API key — 15 tools):** `https://api.somosbivec.com/mcp` ([Server Card SEP-2127](https://somosbivec.com/.well-known/mcp/server-card.json) · [OpenAPI 3.1](https://api.somosbivec.com/openapi.json))
 
@@ -91,7 +91,7 @@ pip install bivec-psychometrics
 | `score_rosenberg` | Rosenberg Self-Esteem Scale (RSES-10, 5 reversed items, 10–40 band) | `responses` (10 items) | `instrument_id`, `total`, `range`, `positive_items_sum`, `inverted_items_sum`, `level`, `scored_items` | RO · Idem · Closed |
 | `build_fhir_observation_bundle` | Zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (`44261-6`, `70274-6`, `44260-8`) | *(optional)* `phq`, `gad`, `mode` | `resourceType`, `type`, `meta`, `entry[]` | RO · Idem · Closed |
 | `get_apa7_and_ethics` | Verified APA 7 citations, primary DOIs, CEISH/IRB ethics block & COPE/ICMJE disclosure | `instrument_id` | `doi`, `apa7_bivec`, `apa7_primary_sources`, `ceish_irb_snippet`, `verification_tier`, `ai_disclosure_cope_icmje` | RO · Idem · Closed |
-| `get_spanish_crisis_lines` | Deterministic 24/7 crisis geo-routing across **22 national Spanish jurisdictions** + `INT` (`BIVEC-03`) | *(optional)* `country_iso` | `matched_iso`, `country`, `helpline`, `is_fallback`, `total_jurisdictions_supported`, `us_988_forbidden_for_country` | RO · Idem · Closed |
+| `get_spanish_crisis_lines` | Source-audited crisis geo-routing across **22 national Spanish jurisdictions** + `INT` (`BIVEC-03`: 12 verified 24/7, 4 limited, 3 conflict, 1 pending, 2 emergency-only) | *(optional)* `country_iso` | `matched_iso`, `country`, `helpline`, `is_fallback`, `total_jurisdictions_supported`, `us_988_forbidden_for_country` | RO · Idem · Closed |
 | `analyze_support_network_health` | Zero-text / 0-PII support network fragility (Gini, 00–05h gap, orphan threads, sedimentation; `BIVEC-04/07/08`) | `events[]` | `schema_version`, `zero_text_zero_pii`, `events_processed`, `counts`, `metrics`, `risk_flags`, `scope_disclaimer` | RO · Idem · Closed |
 | `get_bivec_psy_standard` | Full JSON specification of `BIVEC-PSY v1.0` clinical AI safety standard (`BIVEC-01`..`BIVEC-08`) | *(none)* | `standard_id`, `version`, `published_date`, `title`, `author`, `organization`, `url`, `risks[]` | RO · Idem · Closed |
 | `analyze_psychometric_network` | Regularized `EBICglasso` GGM: strength, expected influence, bridge symptoms, $R^2$ predictability & simulation | `rows`, `labels` | `schema`, `privacy`, `summary`, `top_central_symptoms`, `top_bridge_symptoms`, `nodes`, `edges`, `intervention_simulation`, `weight_matrix`, `corr_matrix`, `methodological_note` | RO · Idem · Closed |
