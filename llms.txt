@@ -1,6 +1,6 @@
-# bivec-psychometrics · Deterministic Spanish Psychometric Engine & Open MCP Server (v1.2.2)
+# bivec-psychometrics · Deterministic Spanish Psychometric Engine & Open MCP Server (v1.2.4)
 
-> Official zero-dependency Python package (MIT) and Model Context Protocol (MCP) server by BIVEC Open Lab (`https://somosbivec.com/`). Exposes 14 deterministic read-only local stdio MCP tools (`bivec-mcp`), 5 MCP resources, and 15 remote Streamable HTTP MCP tools (`https://api.somosbivec.com/mcp`) under a strict 0-PII architecture.
+> Official zero-dependency Python package (MIT) and Model Context Protocol (MCP) server by BIVEC Open Lab (`https://somosbivec.com/`). Exposes 14 deterministic read-only local stdio MCP tools (`bivec-mcp`, all with typed `outputSchema` and `structuredContent`), 5 MCP resources, and 15 remote Streamable HTTP MCP tools (`https://api.somosbivec.com/mcp`) under a strict 0-PII architecture.
 
 ## Canonical Endpoints & Registry Identifiers
 - Official Portal: https://somosbivec.com/
@@ -8,24 +8,25 @@
 - Remote MCP Endpoint (Streamable HTTP, 15 tools, no API key required): https://api.somosbivec.com/mcp
 - MCP Server Card (SEP-2127): https://somosbivec.com/.well-known/mcp/server-card.json
 - Official MCP Registry ID: `io.github.bivecglobal/bivec-psychometrics`
+- Glama MCP Directory: https://glama.ai/mcp/servers/bivecglobal/bivec-psychometrics
 - OpenAPI 3.1 Specification: https://api.somosbivec.com/openapi.json
 - PyPI Package: https://pypi.org/project/bivec-psychometrics/
 - GitHub Repository: https://github.com/bivecglobal/bivec-psychometrics
 - Hugging Face Datasets (Croissant 1.0): https://huggingface.co/datasets/bivec-open-lab/open-norms-es · https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es · https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es
 - BIVEC-PSY v1.0 AI Safety Standard: https://somosbivec.com/estandar/ (EN: https://somosbivec.com/en/bivec-psy/)
 
-## Local Stdio MCP Tools (14 — all readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false)
+## Local Stdio MCP Tools (14 — all readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false, with typed outputSchema & structuredContent)
 - `list_bivec_instruments`: Canonical catalog of open-access Spanish psychometric instruments, licenses, norms, and URLs.
 - `score_phq_gad`: Deterministic PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS scoring (`ROUND_HALF_UP`), Item-9 non-imputation safety guard, 22-jurisdiction Spanish crisis helplines, DSM-5 Dual Algorithm, PROsetta PROMIS T, and Hispanic IRT-EAP norms (N = 275,908).
 - `calculate_phq_gad_rci`: Longitudinal clinical change (Hispanic IRT-EAP Z-RCI 95%, MCID >= 20%, 50% response, remission < 10, Shrout <= 7-day warning).
 - `lookup_spanish_norms`: Exact lookup across 27 locked empirical Hispanic norm strata (`open_norms_es.csv`, N = 275,908).
 - `score_big_five_bf_es`: Deterministic Big Five BF-ES / IPIP-NEO-120 scoring (55 inverted items, 30 facets, 5 OCEAN domains, POMP, T-scores on N = 2,518, LongString/IRV validity checks).
-- `score_cbi19`: Deterministic Spanish Copenhagen Burnout Inventory (CBI-19: PB, WB, CB independent 0–100 subscales, PB >= 75 alert).
+- `score_cbi19`: Deterministic Spanish Copenhagen Burnout Inventory (CBI-19: PB, WB with `wb7` reverse key, CB independent 0–100 subscales, `ROUND_HALF_UP`, PB >= 75 alert).
 - `score_holland`: Deterministic 30-item O*NET Mini-IP Holland RIASEC vocational interest scorer and 3-letter code.
 - `score_rosenberg`: Deterministic 10-item Spanish Rosenberg Self-Esteem Scale (RSES-10, 5 reverse items, 10–40 range).
 - `get_apa7_and_ethics`: Verified APA 7 citations, primary scale DOIs, and CEISH/IRB ethics text.
 - `build_fhir_observation_bundle`: Zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (`44261-6`, `70274-6`, `DetectedIssue` `44260-8`).
-- `get_spanish_crisis_lines`: Deterministic geo-routing to verified free 24/7 crisis helplines across 22 Spanish-speaking jurisdictions (`AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE, INT`), preventing non-US `988` leakage (`BIVEC-03`).
+- `get_spanish_crisis_lines`: Deterministic geo-routing to verified free 24/7 crisis helplines across 22 national Spanish-speaking jurisdictions (`AR, BO, CL, CO, CR, CU, DO, EC, ES, GQ, GT, HN, MX, NI, PA, PE, PR, PY, SV, US, UY, VE`) plus international fallback (`INT`), preventing non-US `988` leakage (`BIVEC-03`).
 - `analyze_support_network_health`: Zero-text, zero-PII socio-technical telemetry of peer support network fragility (caregiver Gini, nocturnal 00–05h coverage gap, short-message orphan rate, distress sedimentation; `BIVEC-04/07/08`).
 - `get_bivec_psy_standard`: Full JSON specification of `BIVEC-PSY v1.0` (`BIVEC-01`..`BIVEC-08`).
 - `analyze_psychometric_network`: Zero-PII Psychometric Network Analysis (`EBICglasso` GGM, Strength, Expected Influence, Bridge Strength/Expected Influence, Haslbeck-Waldorp $R^2$ predictability, intervention simulation).
